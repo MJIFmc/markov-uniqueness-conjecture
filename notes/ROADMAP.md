@@ -17,7 +17,7 @@
 
 ```bash
 bash scripts/build.sh                 # 构建五个库（v4.36.0 + mathlib fc4f59e…，预编译）
-bash scripts/build.sh axioms          # 35 条根定理的 #print axioms + 禁止记号扫描 → evidence/axioms-<date>.txt
+bash scripts/build.sh axioms          # 41 条根定理的 #print axioms + 禁止记号扫描 → evidence/axioms-<date>.txt
 bash scripts/build.sh module <目标>…  # 多代理并行时只构建指定目标
 python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证书检验器
 ```
@@ -29,6 +29,7 @@ python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证�
 | `MarkovUniqueness.Conjecture` | 本仓库 | 规范陈述、无序等价、字面版本反驳 |
 | `MarkovUniqueness.Collision` | 本仓库（笔记 D2/D4/D5a/D5d/N1'） | `descent`、`descent_eq_iff`、`middle_le_half_max`、`collision_cross`、`eq_of_dvd_cross`、`pairwise_coprime`、`odd_prime_dvd_mod_four` |
 | `MarkovUniqueness.PellDictionary` | 本仓库（Gore 审计的字典 G1/G1′） | `pellSol_iff_markov`、`pellStep_spec`、`maxTriple_iff_small_pell`、`collision_iff_two_small_pell`、`isUniqueMarkov_iff_small_pell_unique`、**`markovUniquenessConjecture_iff_small_pell_unique`** |
+| `MarkovUniqueness.Identity` | 本仓库（笔记 R1、间隙关系、窗口整数形式） | `gap_relation`、`gap_gt`、`small_window_int`、`frobenius_identity`、`no_mixed_sign`、`sq_dvd_cross` |
 | `ClusterAlgebras` | AxiomMath（Apache-2.0） | Vieta 变换、最大坐标下降、Markov 定理 |
 | `MarkovUnicity` | mathdiscoveries/markov-unicity（Apache-2.0，**AI 生成、未经人类审稿**） | `markov_unique_prime_pow`、`markov_unique_two_mul_prime_pow`、`markov_triple_unique_of_charRoot`、`markov_collision_unitary_split`、`theorem1_unitary_collision_bounds`、桥接 `frobeniusMarkovUnicity_iff` |
 | `TauCeti` | TauCetiProject（Apache-2.0） | `markoffGraph_connected`、`markoffGraph_isTree` |
@@ -53,8 +54,8 @@ python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证�
 | N4：无局部障碍（纯 p-adic 不可能证唯一性） | 同上 | 代数正确；**未覆盖 p=2、p∤z**；"推论"是元数学断言 |
 | 碰撞的理想论刻画（奇 $z$）：$(\beta_1)=\mathfrak a_1^2\mathfrak a_2^2\cdot(\lambda)$，$\lambda=2$；范数方程 $R^4=X^2+3zrX+r^2$ | `notes/attack-split.md` §1.2–§1.3 | 主体正确；初稿漏 $(\lambda)$ 因子；偶 $z$ 需限定可逆理想 |
 | NE-sign：$X_1\equiv-\Omega_R r_1\pmod{R^4}$ | 同上 §1.4 | 手算核对成立（奇 $z$） |
-| R1：交叉配置下 Frobenius 恒等式无混合符号分支；$x'y'>xy$，$y'\ge y+2$ | `notes/attack-identity.md` | 未复核 |
-| R2：平方整除 $R^2\mid xy'-x'y$、$S^2\mid yy'-xx'$ 等 | 同上 | 未复核 |
+| R1：交叉配置下 Frobenius 恒等式无混合符号分支；$x'y'>xy$，$y'\ge y+2$ | `notes/attack-identity.md`；已形式化 `MarkovUniqueness.no_mixed_sign` | 笔记未复核；形式化陈述已机检 |
+| R2：平方整除 $R^2\mid xy'-x'y$、$S^2\mid yy'-xx'$ 等 | 同上；奇除数部分已形式化 `MarkovUniqueness.sq_dvd_cross` | 笔记未复核 |
 | R4：显式双轨道范数方程 | 同上 | 未复核 |
 | R5：$\beta_1/\beta_2$ 非整（"单位轨道"论证被否定） | 同上 | 未复核 |
 | N6/G-1：Gore 的"只有一条链"等价于猜想 | `notes/audit-gore.md` §5 | $N(R)=O(R)$ 独立枚举成立；步骤顺序可改写 |

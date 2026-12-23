@@ -64,6 +64,12 @@ ROOT_THEOREMS=(
   MarkovUniqueness.isUniqueMarkov_iff_small_pell_unique
   MarkovUniqueness.pellSolSet_eq_elements
   MarkovUniqueness.markovUniquenessConjecture_iff_small_pell_unique
+  MarkovUniqueness.gap_relation
+  MarkovUniqueness.gap_gt
+  MarkovUniqueness.small_window_int
+  MarkovUniqueness.frobenius_identity
+  MarkovUniqueness.no_mixed_sign
+  MarkovUniqueness.sq_dvd_cross
   ClusterAlgebras.IsMarkovTriple.markovMove
   ClusterAlgebras.isMarkovTriple_markovMoveSeq_one
   ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt

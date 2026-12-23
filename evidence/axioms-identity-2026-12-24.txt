@@ -1,0 +1,23 @@
+# MarkovUniqueness.Identity 公理检查
+# 时间: 2026-12-24T01:15:49+08:00
+# 构建目录: /mnt/mldata/math/markov-lean
+# 工具链: leanprover/lean4:v4.36.0
+# lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# 构建命令: bash scripts/build.sh module MarkovUniqueness.Identity(退出码 0,Built MarkovUniqueness.Identity)
+# 命令: (cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-lean-identity/axioms.lean)
+
+'MarkovUniqueness.gap_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.gap_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.gap_gt_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.small_window_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.small_window_int_not_of_one' depends on axioms: [propext]
+'MarkovUniqueness.frobenius_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.no_mixed_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.no_mixed_sign_of_min_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.collision_pell_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.collision_pell_identity'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.not_dvd_of_dvd_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.sq_dvd_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# lake env lean 结束: 2026-12-24T01:15:54+08:00,退出码: 0
