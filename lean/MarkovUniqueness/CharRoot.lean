@@ -541,13 +541,13 @@ theorem interval_1_2_5 : (3 * 5 - 2 * 2) ^ 2 < 5 * 5 ^ 2 ∧ (2 + 5) ^ 2 < 2 * 5
 由 `poly_lower_iff_real_nat` / `poly_upper_iff_real_nat`,它与
 `(3 − √5)/2 · z < u < (√2 − 1) · z` 等价(Bombieri 2007, App. B Lemma B.1;
 `notes/attack-interval.md` §2 给出独立的初等证明)。
-第一个合取项(下界)已在 §6 证明:`isCharRoot'_lower_poly`;第二个合取项(上界)未证。 -/
+第一个合取项(下界)已在 §6 证明:`isCharRoot'_lower_poly`;第二个合取项(上界)由 `MarkovUniqueness.CharRootUpper` 证明。 -/
 def CharRootIntervalBound : Prop :=
   ∀ (a b c u : ℕ), 0 < c → c ≤ b → b ≤ a → IsMarkovTriple a b c → 5 ≤ a → IsCharRoot' a b c u →
     (3 * a - 2 * u) ^ 2 < 5 * a ^ 2 ∧ (u + a) ^ 2 < 2 * a ^ 2
 
-/-- **目标陈述(本文件未整体证明)**:笔记 §5 的弱有理界 `3819/10000 < u/z < 4143/10000`。
-第一个合取项(下界)已在 §6 证明:`isCharRoot'_lower_rational`;第二个合取项(上界)未证。
+/-- **目标陈述**:笔记 §5 的弱有理界 `3819/10000 < u/z < 4143/10000`。
+第一个合取项(下界)已在 §6 证明:`isCharRoot'_lower_rational`;第二个合取项(上界)由 `MarkovUniqueness.CharRootUpper` 证明。
 (注:任务说明里写的 `382/1000 < u/z` 是**假**的:在 `(1, 4181, 10946)` 上 `u = 4181`,
 `1000u = 4181000 < 4181372 = 382z`。) -/
 def CharRootRationalBound : Prop :=

@@ -83,6 +83,11 @@ ROOT_THEOREMS=(
   MarkovUniqueness.quadForm_child_reflected
   "MarkovUniqueness.isCharRoot'_lower_poly"
   "MarkovUniqueness.isCharRoot'_lower_rational"
+  MarkovUniqueness.quadFormH_child_reflected
+  "MarkovUniqueness.isCharRoot'_upper_poly"
+  "MarkovUniqueness.isCharRoot'_upper_rational"
+  MarkovUniqueness.charRootIntervalBound
+  MarkovUniqueness.charRootRationalBound
   ClusterAlgebras.IsMarkovTriple.markovMove
   ClusterAlgebras.isMarkovTriple_markovMoveSeq_one
   ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt

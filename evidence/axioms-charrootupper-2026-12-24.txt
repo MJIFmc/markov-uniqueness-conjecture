@@ -1,0 +1,13 @@
+# #print axioms 输出（lake env lean /tmp/markov-lean-upper/axioms.lean，构建目录 /mnt/mldata/math/markov-lean，v4.36.0）
+# 日期：2026-12-24；模块：MarkovUniqueness.CharRootUpper（scripts/build.sh module MarkovUniqueness.CharRootUpper 退出码 0）
+'MarkovUniqueness.quadFormH_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.quadFormH_child_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.upper_step_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.upper_step_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_upper_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_upper_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_upper_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.isCharRoot'_upper_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.isCharRoot'_upper_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRootIntervalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRootRationalBound' depends on axioms: [propext, Classical.choice, Quot.sound]

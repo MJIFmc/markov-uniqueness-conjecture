@@ -17,7 +17,7 @@
 
 ```bash
 bash scripts/build.sh                 # 构建五个库（v4.36.0 + mathlib fc4f59e…，预编译）
-bash scripts/build.sh axioms          # 53 条根定理的 #print axioms + 禁止记号扫描 → evidence/axioms-<date>.txt
+bash scripts/build.sh axioms          # 58 条根定理的 #print axioms + 禁止记号扫描 → evidence/axioms-<date>.txt
 bash scripts/build.sh module <目标>…  # 多代理并行时只构建指定目标
 python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证书检验器
 ```
@@ -32,6 +32,7 @@ python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证�
 | `MarkovUniqueness.Identity` | 本仓库（笔记 R1、间隙关系、窗口整数形式） | `gap_relation`、`gap_gt`、`small_window_int`、`frobenius_identity`、`no_mixed_sign`、`sq_dvd_cross` |
 | `MarkovUniqueness.Gap` | 本仓库（笔记 G3、G9′） | `gap_core_identity`、`gap_bound`、`window_three`、`gap_sq_bound`、`gap_ge_two`、`window_defect_bound` |
 | `MarkovUniqueness.CharRoot` | 本仓库（笔记区间界） | `existsUnique_isCharRoot'`、`charRoot_left_child`、`charRoot_right_child`、`quadForm_child_reflected`、**`isCharRoot'_lower_poly`**（区间界**下界**）、`isCharRoot'_lower_rational` |
+| `MarkovUniqueness.CharRootUpper` | 本仓库（笔记区间界上界） | `quadFormH_child_reflected`、`charRoot_upper_aux`、**`isCharRoot'_upper_poly`**、**`charRootIntervalBound`**（区间界完整）、`charRootRationalBound` |
 | `ClusterAlgebras` | AxiomMath（Apache-2.0） | Vieta 变换、最大坐标下降、Markov 定理 |
 | `MarkovUnicity` | mathdiscoveries/markov-unicity（Apache-2.0，**AI 生成、未经人类审稿**） | `markov_unique_prime_pow`、`markov_unique_two_mul_prime_pow`、`markov_triple_unique_of_charRoot`、`markov_collision_unitary_split`、`theorem1_unitary_collision_bounds`、桥接 `frobeniusMarkovUnicity_iff` |
 | `TauCeti` | TauCetiProject（Apache-2.0） | `markoffGraph_connected`、`markoffGraph_isTree` |
@@ -50,8 +51,8 @@ python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证�
 
 | 结论 | 出处 | 复核状态 |
 | --- | --- | --- |
-| 特征根区间界 $(3-\sqrt5)/2<u/z<\sqrt2-1$（最佳） | `notes/attack-interval.md`（Bombieri 2007，Expo. Math. 25(3)，App. B Lemma B.1；独立证明） | 逐行复核 + 数值核验：**成立、无循环**；**下界已形式化**（`isCharRoot'_lower_poly`，全程整数运算），**上界未形式化** |
-| 推论：碰撞 $\Rightarrow R<0.03225z$、$S\ge32$（奇）/ $\ge16$（偶） | 同上 | 同上（依赖上界） |
+| 特征根区间界 $(3-\sqrt5)/2<u/z<\sqrt2-1$（最佳） | `notes/attack-interval.md`（Bombieri 2007，Expo. Math. 25(3)，App. B Lemma B.1；独立证明） | 逐行复核 + 数值核验：**成立、无循环**；**已完整形式化**（`isCharRoot'_lower_poly` + `isCharRoot'_upper_poly`，全程整数运算） |
+| 推论：碰撞 $\Rightarrow R<0.03225z$、$S\ge32$（奇）/ $\ge16$（偶） | 同上 | 推论本身未形式化（依赖酉分解的衔接） |
 | N3：p-adic 符号向量 = 酉分解 | `notes/attack-number-theory.md` | 未发现问题 |
 | N4：无局部障碍（纯 p-adic 不可能证唯一性） | 同上 | 代数正确；**未覆盖 p=2、p∤z**；"推论"是元数学断言 |
 | 碰撞的理想论刻画（奇 $z$）：$(\beta_1)=\mathfrak a_1^2\mathfrak a_2^2\cdot(\lambda)$，$\lambda=2$；范数方程 $R^4=X^2+3zrX+r^2$ | `notes/attack-split.md` §1.2–§1.3 | 主体正确；初稿漏 $(\lambda)$ 因子；偶 $z$ 需限定可逆理想 |
@@ -107,9 +108,8 @@ lead 早先的"近边界"启发式（$b=a+1$、$J_1\approx a^2$、$m\approx3a^2(
 2. **把必要条件叠加成排除定理**：理想论刻画 + NE-sign + R2 对 $\tilde m=pq$（两个不同奇素数）能否给出无条件矛盾？
    这是"最小未覆盖情形"，比一般情形更可能先解决。
 3. **改进指数**：任何 $\min(R,S)\ge m^{1/2+\varepsilon}$ 的界即证猜想。NC-B（Baragar 型）已证明太弱，不必重复。
-4. **形式化**：已完成 `Collision.lean`、`PellDictionary.lean`、`Identity.lean`、`Gap.lean`；区间界
-   **下界**已形式化（`CharRoot.lean`，强归纳 + 反射恒等式，全程整数运算），**上界**未证
-   （反射恒等式的交叉项在上界方向为正，β 界不能自由传播）。形式化常能暴露笔记里的隐藏错误
+4. **形式化**：已完成 `Collision.lean`、`PellDictionary.lean`、`Identity.lean`、`Gap.lean`、`CharRoot.lean`、
+   `CharRootUpper.lean`（区间界上下界均为强归纳 + 反射恒等式，全程整数运算）。形式化常能暴露笔记里的隐藏错误
    （本轮已抓到三处：N1' 的 $z'\le x$、N7 的奇性前提、弱界 $382/1000$）。
 5. **计算**：检验器已排除 $m\le10^{12}$ 的全部 Markov 数（前提是区间界、NE-sign、C4 三条未形式化引理）；
    继续扩大范围只是证据，不是证明。

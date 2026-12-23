@@ -10,5 +10,6 @@ import MarkovUniqueness.PellDictionary
 import MarkovUniqueness.Identity
 import MarkovUniqueness.Gap
 import MarkovUniqueness.CharRoot
+import MarkovUniqueness.CharRootUpper
 import MarkovUniqueness.RelatedStatements
 import MarkovUniqueness.StatementAlignment
