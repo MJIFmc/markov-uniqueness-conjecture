@@ -11,12 +11,16 @@ theorem markov_uniqueness
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hb' : 0 < b') (hc' : 0 < c')
     (h1 : a ^ 2 + b ^ 2 + c ^ 2 = 3 * a * b * c)
     (h2 : a ^ 2 + b' ^ 2 + c' ^ 2 = 3 * a * b' * c')
-    (hmax1 : b ≤ a ∧ c ≤ a) (hmax2 : b' ≤ a ∧ c' ≤ a) :
+    (hs1 : c ≤ b ∧ b ≤ a) (hs2 : c' ≤ b' ∧ b' ≤ a) :
     b = b' ∧ c = c'
 ```
 
 - 规范陈述以 `lean/MarkovUniqueness/Conjecture.lean` 为准；改动须同步本文件。
-- 「最大数」按弱不等号 `≤` 理解（平局只出现在 `(1,1,1)` 与 `(1,1,2)`，命题在这两处成立）。
+- 两个三元组都按 $c\le b\le a$ 排序（于是 $a$ 是最大数），用弱不等号，平局情形自然涵盖。
+- **陈述对齐（已机检）**：若不排序、只要求 $a$ 最大并按有序对 $(b,c)$ 比较，字面命题为假：
+  $(5,1,2)$ 与 $(5,2,1)$ 是反例（Lean 4.36.0，`#print axioms` 只有 `propext`；
+  见 `lean/MarkovUniqueness/StatementAlignment.lean`）。
+  不计 $b,c$ 次序的形式 $\{b,c\}=\{b',c'\}$ 与排序形式等价（`markov_uniqueness_unordered_iff`）。
 
 ## 里程碑
 

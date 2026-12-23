@@ -10,11 +10,15 @@
 
 $$x^2+y^2+z^2=3xyz$$
 
-的正整数解，并且 $a$ 是两个三元组中的最大数（$a\ge b,c,b',c'$）。则
+的正整数解，两个三元组都按 $c\le b\le a$、$c'\le b'\le a$ 排序（于是 $a$ 是最大数）。则
 
 $$b=b',\qquad c=c'.$$
 
-也就是说：**每个 Markov 数作为三元组的最大元素只出现一次。**
+也就是说：**每个 Markov 数作为有序三元组的最大元素只出现一次。**
+
+> **陈述对齐（已机检）**：若不排序、只要求 $a$ 最大并按有序对 $(b,c)$ 比较，字面命题为假：
+> $(5,1,2)$ 与 $(5,2,1)$ 是反例（Lean 4.36.0 核验，见 `lean/MarkovUniqueness/StatementAlignment.lean`）。
+> 不计 $b,c$ 次序的形式 $\{b,c\}=\{b',c'\}$ 与排序形式等价（`markov_uniqueness_unordered_iff`）。
 
 Lean 中的精确陈述见 `lean/MarkovUniqueness/Conjecture.lean`（以该文件为准）。
 
