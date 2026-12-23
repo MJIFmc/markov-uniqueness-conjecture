@@ -3,6 +3,14 @@
 > 负责人：attack-descent　日期：2026-12-24　状态：本轮收尾
 > 断言分级：[定理] / [已验证(附命令)] / [待验证] / [猜想]；Lean 只认 `lake build` 实际输出，本文件不含任何 Lean 结论。
 
+> **复核（2026-12-24，review-notes）**：本笔记的证明已独立复核，逐条结论见 `notes/review-notes.md`。
+> - **D5e / D5f（p^e、2p^e 唯一）的证明无效**（陈述为真）；正确替代证明见 `notes/review-notes.md` §A，
+>   形式化请直接引用移植件 `markov_unique_prime_pow` / `markov_unique_two_mul_prime_pow`。
+> - D5d 的不等式链在 k = −n 情形有误（结论不变；已形式化为 `MarkovUniqueness.eq_of_dvd_cross`）。
+> - E4 的措辞自相矛盾（应为"符号向量混合"）；D3f 的 `(x²+m²)/w < x` 为假（反例 (1,5,13)，结论不变）；
+>   §9.2 应降为启发式（ε、δ 随 c' 递增，阈值约 0.778c，`|g'|>3` 为假）。
+> - 其余标 [定理] 的条目（D1、D2、D3a–e、D4、D5.0、D5a、D5b、D5b'、D5c、E1–E3、§9.1）未发现问题。
+
 ## 0. 摘要
 
 | 编号 | 内容 | 等级 |
