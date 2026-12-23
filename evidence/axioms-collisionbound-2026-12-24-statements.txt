@@ -1,0 +1,105 @@
+# MarkovUniqueness.CollisionBound 陈述对齐(#check 打印的 Lean 类型,task-28)
+# 时间: 2026-12-24T01:58:17+08:00
+# 命令: (cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-lean-corollary/types.lean)
+# 记号:IsMarkovTriple x y z = 0 < x ∧ x ≤ y ∧ y ≤ z ∧ x²+y²+z² = 3xyz;IsCharRoot x y z u = 0 < 2u ∧ 2u < z ∧ u²+1 ≡ 0 [MOD z] ∧ (x ≡ u·y ∨ y ≡ u·x [MOD z]);oddPart2 z = if z % 2 = 0 then z / 2 else z
+
+@MarkovUniqueness.charRoot_lower_rational_6 : ∀ {x y z u : ℕ},
+  MarkovUnicity.IsMarkovTriple x y z → 5 ≤ z → MarkovUnicity.IsCharRoot x y z u → 381966 * z < 1000000 * u
+@MarkovUniqueness.charRoot_upper_rational_6 : ∀ {x y z u : ℕ},
+  MarkovUnicity.IsMarkovTriple x y z → 5 ≤ z → MarkovUnicity.IsCharRoot x y z u → 1000000 * u < 414214 * z
+@MarkovUniqueness.charRoot_pair_gap : ∀ {x₁ y₁ x₂ y₂ z u₁ u₂ : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z →
+      5 ≤ z →
+        MarkovUnicity.IsCharRoot x₁ y₁ z u₁ →
+          MarkovUnicity.IsCharRoot x₂ y₂ z u₂ → 1000000 * (↑u₁ - ↑u₂).natAbs < 32248 * z
+@MarkovUniqueness.charRoot_pair_R_lt : ∀ {x₁ y₁ x₂ y₂ z u₁ u₂ : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z →
+      5 ≤ z →
+        MarkovUnicity.IsCharRoot x₁ y₁ z u₁ →
+          MarkovUnicity.IsCharRoot x₂ y₂ z u₂ →
+            u₁ ≠ u₂ → 1000000 * (MarkovUnicity.oddPart2 z).gcd (↑u₁ - ↑u₂).natAbs < 32248 * z
+@MarkovUniqueness.collision_R_lt : ∀ {x₁ y₁ x₂ y₂ z : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z →
+      (x₁, y₁) ≠ (x₂, y₂) →
+        ∃ u₁ u₂,
+          MarkovUnicity.IsCharRoot x₁ y₁ z u₁ ∧
+            MarkovUnicity.IsCharRoot x₂ y₂ z u₂ ∧
+              u₁ ≠ u₂ ∧
+                have zt := MarkovUnicity.oddPart2 z;
+                have R := zt.gcd (↑u₁ - ↑u₂).natAbs;
+                have S := zt.gcd (u₁ + u₂);
+                R * S = zt ∧ R.Coprime S ∧ 1 < R ∧ 1 < S ∧ 1000000 * R < 32248 * z
+@MarkovUniqueness.collision_S_ge_odd_of : ∀ {x₁ y₁ x₂ y₂ z u₁ u₂ : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z →
+      5 ≤ z →
+        MarkovUnicity.IsCharRoot x₁ y₁ z u₁ →
+          MarkovUnicity.IsCharRoot x₂ y₂ z u₂ →
+            u₁ ≠ u₂ →
+              (MarkovUnicity.oddPart2 z).gcd (↑u₁ - ↑u₂).natAbs * (MarkovUnicity.oddPart2 z).gcd (u₁ + u₂) =
+                  MarkovUnicity.oddPart2 z →
+                z % 2 = 1 → 32 ≤ (MarkovUnicity.oddPart2 z).gcd (u₁ + u₂)
+@MarkovUniqueness.collision_S_ge_even_of : ∀ {x₁ y₁ x₂ y₂ z u₁ u₂ : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z →
+      5 ≤ z →
+        MarkovUnicity.IsCharRoot x₁ y₁ z u₁ →
+          MarkovUnicity.IsCharRoot x₂ y₂ z u₂ →
+            u₁ ≠ u₂ →
+              (MarkovUnicity.oddPart2 z).gcd (↑u₁ - ↑u₂).natAbs * (MarkovUnicity.oddPart2 z).gcd (u₁ + u₂) =
+                  MarkovUnicity.oddPart2 z →
+                z % 2 = 0 → 16 ≤ (MarkovUnicity.oddPart2 z).gcd (u₁ + u₂)
+@MarkovUniqueness.collision_S_ge : ∀ {x₁ y₁ x₂ y₂ z : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z →
+      (x₁, y₁) ≠ (x₂, y₂) →
+        ∃ u₁ u₂,
+          MarkovUnicity.IsCharRoot x₁ y₁ z u₁ ∧
+            MarkovUnicity.IsCharRoot x₂ y₂ z u₂ ∧
+              u₁ ≠ u₂ ∧
+                have zt := MarkovUnicity.oddPart2 z;
+                have R := zt.gcd (↑u₁ - ↑u₂).natAbs;
+                have S := zt.gcd (u₁ + u₂);
+                R * S = zt ∧ R.Coprime S ∧ 1 < R ∧ 1 < S ∧ (z % 2 = 1 → 32 ≤ S) ∧ (z % 2 = 0 → 16 ≤ S)
+@MarkovUniqueness.collision_minR_ge_of : ∀ {x₁ y₁ x₂ y₂ z u₁ u₂ : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z →
+      (x₁, y₁) ≠ (x₂, y₂) →
+        MarkovUnicity.IsCharRoot x₁ y₁ z u₁ →
+          MarkovUnicity.IsCharRoot x₂ y₂ z u₂ →
+            u₁ ≠ u₂ →
+              (MarkovUnicity.oddPart2 z).gcd (↑u₁ - ↑u₂).natAbs * (MarkovUnicity.oddPart2 z).gcd (u₁ + u₂) =
+                  MarkovUnicity.oddPart2 z →
+                z % 2 = 1 → 10 ≤ (MarkovUnicity.oddPart2 z).gcd (↑u₁ - ↑u₂).natAbs
+@MarkovUniqueness.collision_minR_ge : ∀ {x₁ y₁ x₂ y₂ z : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z →
+      (x₁, y₁) ≠ (x₂, y₂) →
+        z % 2 = 1 →
+          ∃ u₁ u₂,
+            MarkovUnicity.IsCharRoot x₁ y₁ z u₁ ∧
+              MarkovUnicity.IsCharRoot x₂ y₂ z u₂ ∧
+                u₁ ≠ u₂ ∧
+                  have zt := MarkovUnicity.oddPart2 z;
+                  have R := zt.gcd (↑u₁ - ↑u₂).natAbs;
+                  have S := zt.gcd (u₁ + u₂);
+                  R * S = zt ∧ R.Coprime S ∧ 1 < R ∧ 1 < S ∧ 10 ≤ R
+@MarkovUniqueness.collision_z_ge_320 : ∀ {x₁ y₁ x₂ y₂ z : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z → (x₁, y₁) ≠ (x₂, y₂) → z % 2 = 1 → 320 ≤ z
+@MarkovUniqueness.collision_odd_bounds : ∀ {x₁ y₁ x₂ y₂ z : ℕ},
+  MarkovUnicity.IsMarkovTriple x₁ y₁ z →
+    MarkovUnicity.IsMarkovTriple x₂ y₂ z →
+      (x₁, y₁) ≠ (x₂, y₂) →
+        z % 2 = 1 →
+          ∃ u₁ u₂,
+            MarkovUnicity.IsCharRoot x₁ y₁ z u₁ ∧
+              MarkovUnicity.IsCharRoot x₂ y₂ z u₂ ∧
+                u₁ ≠ u₂ ∧
+                  have zt := MarkovUnicity.oddPart2 z;
+                  have R := zt.gcd (↑u₁ - ↑u₂).natAbs;
+                  have S := zt.gcd (u₁ + u₂);
+                  R * S = zt ∧ R.Coprime S ∧ 1 < R ∧ 1 < S ∧ 1000000 * R < 32248 * z ∧ 32 ≤ S ∧ 10 ≤ R ∧ 320 ≤ z

@@ -88,6 +88,10 @@ ROOT_THEOREMS=(
   "MarkovUniqueness.isCharRoot'_upper_rational"
   MarkovUniqueness.charRootIntervalBound
   MarkovUniqueness.charRootRationalBound
+  MarkovUniqueness.collision_R_lt
+  MarkovUniqueness.collision_S_ge
+  MarkovUniqueness.collision_minR_ge
+  MarkovUniqueness.collision_z_ge_320
   ClusterAlgebras.IsMarkovTriple.markovMove
   ClusterAlgebras.isMarkovTriple_markovMoveSeq_one
   ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt

@@ -11,5 +11,6 @@ import MarkovUniqueness.Identity
 import MarkovUniqueness.Gap
 import MarkovUniqueness.CharRoot
 import MarkovUniqueness.CharRootUpper
+import MarkovUniqueness.CollisionBound
 import MarkovUniqueness.RelatedStatements
 import MarkovUniqueness.StatementAlignment

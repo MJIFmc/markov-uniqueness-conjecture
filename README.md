@@ -40,6 +40,7 @@ Lean 中的精确陈述见 `lean/MarkovUniqueness/Conjecture.lean`（以该文�
 | Frobenius 恒等式、无混合符号分支、间隙关系 $y'-y>x-x'$、窗口整数形式 | `lean/MarkovUniqueness/Identity.lean` |
 | 间隙核心恒等式 $\gamma(3ma+2b)=S_J(b^2-a^2)$、$4(b^2-a^2)^2\ge27a^2m$、$b\ge a+2$、G9′ | `lean/MarkovUniqueness/Gap.lean` |
 | 特征根区间界 $(3-\sqrt5)/2<u/a<\sqrt2-1$（多项式形式 $(3a-2u)^2<5a^2\ \wedge\ (u+a)^2<2a^2$，全程整数运算） | `lean/MarkovUniqueness/CharRoot.lean`、`CharRootUpper.lean` |
+| 区间界的碰撞推论：$R<0.03225z$，$S\ge32$（奇）/ $\ge16$（偶），奇碰撞时 $z\ge320$ | `lean/MarkovUniqueness/CollisionBound.lean` |
 
 尚未形式化、但有 agent 证明的结论（引用时须带此标签）：
 
