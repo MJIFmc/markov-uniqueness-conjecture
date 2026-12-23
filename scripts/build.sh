@@ -6,7 +6,8 @@
 #   scripts/build.sh module <目标>...  同步后只构建指定目标(例如 `module ClusterAlgebras MarkovUnicity`);
 #                                      多代理并行时用这个,免得别人尚未写完的模块拖垮整体构建
 #   scripts/build.sh smoke            同步后单独构建冒烟模块 MarkovUniqueness.Smoke
-#   scripts/build.sh axioms           构建后对根定理跑 `#print axioms`,写 evidence/axioms-<date>.txt
+#   scripts/build.sh axioms           构建 MarkovUniqueness + ClusterAlgebras + MarkovUnicity 三个库,
+#                                     对根定理跑 `#print axioms`,写 evidence/axioms-<date>.txt
 #   scripts/build.sh check <file.lean> 对仓库内单个文件跑 `lake env lean <文件>`(不同步、不构建)
 #   scripts/build.sh -h | --help      显示本说明
 #
@@ -40,13 +41,27 @@ EXPECTED_TOOLCHAIN="leanprover/lean4:v4.36.0"
 EXPECTED_MATHLIB_REV="fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 # 根定理:`axioms` 模式的检查对象。真正的证明落地后,把根定理名加到这里。
-# (前两条是陈述对齐引理;`markov_uniqueness_unordered_iff` 是排序形式与无序形式的等价;
-#  `not_literal_ordered_statement` 是对已废止的字面有序对版本的反驳。)
+# (MarkovUniqueness:陈述对齐引理、排序形式与无序形式的等价、对已废止字面版本的反驳;
+#  ClusterAlgebras:上游 Vieta/下降/Markov 定理与 ℕ³ 桥接;
+#  MarkovUnicity:上游互素/mod-32/特征根/酉分解/素数幂唯一与陈述等价桥接。)
 ROOT_THEOREMS=(
   MarkovUniqueness.markov_uniqueness_iff
   MarkovUniqueness.markov_uniqueness_of_conjecture
   MarkovUniqueness.markov_uniqueness_unordered_iff
   MarkovUniqueness.not_literal_ordered_statement
+  ClusterAlgebras.IsMarkovTriple.markovMove
+  ClusterAlgebras.isMarkovTriple_markovMoveSeq_one
+  ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt
+  ClusterAlgebras.IsMarkovTriple.exists_markovMoveSeq_eq
+  ClusterAlgebras.isMarkovTriple_fin_iff
+  MarkovUnicity.markov_pairwise_coprime
+  MarkovUnicity.markov_even_mod_32
+  MarkovUnicity.markov_vieta_descend
+  MarkovUnicity.markov_triple_unique_of_charRoot
+  MarkovUnicity.markov_collision_unitary_split
+  MarkovUnicity.markov_unique_prime_pow
+  MarkovUnicity.markov_unique_two_mul_prime_pow
+  MarkovUnicity.frobeniusMarkovUnicity_iff
 )
 ALLOWED_AXIOMS="propext Classical.choice Quot.sound"
 FORBIDDEN_RE='\b(sorry|admit|axiom|native_decide)\b'
@@ -189,7 +204,7 @@ scan_sources() {
 
 do_axioms() {
   local rc chk out used bad missing=0 t a
-  do_build
+  do_build MarkovUniqueness ClusterAlgebras MarkovUnicity
   rc=$?
   [[ "$rc" -eq 0 ]] || return "$rc"
   mkdir -p "$EVIDENCE" || { log "无法创建 $EVIDENCE"; return 2; }
@@ -197,6 +212,8 @@ do_axioms() {
   chk="$TMP/axioms-check-$$.lean"
   {
     printf 'import MarkovUniqueness\n'
+    printf 'import ClusterAlgebras\n'
+    printf 'import MarkovUnicity\n'
     for t in "${ROOT_THEOREMS[@]}"; do printf '#print axioms %s\n' "$t"; done
   } > "$chk"
   {

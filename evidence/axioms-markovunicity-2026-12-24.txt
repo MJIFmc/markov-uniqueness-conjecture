@@ -1,0 +1,94 @@
+# MarkovUnicity 移植件公理检查(上游 mathdiscoveries/markov-unicity,commit 24a03ee15d0ec66ad71212c5ab850949d7e372d8)
+# 时间: 2026-12-24T00:33:42+08:00
+# 构建目录: /mnt/mldata/math/markov-lean
+# 工具链: leanprover/lean4:v4.36.0
+# lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# 源码: lean/MarkovUnicity/{Basic,UnitaryBounds,CompanionWidth,GeneralizedMarkov,Sanity,Verify,Bridge}.lean + lean/MarkovUnicity.lean
+# 构建: bash scripts/build.sh module MarkovUnicity MarkovUnicity.Sanity  → 退出码 0(Build completed successfully)
+#
+# 第一部分:65 个主定理。命令: cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-port-unicity/axioms.lean
+
+'MarkovUnicity.markov_pairwise_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_not_dvd_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_number_not_dvd_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_not_dvd_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_number_not_dvd_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_number_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_even_mod_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_number_even_mod_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_vieta_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.evalWord_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.sbMid_sbFrom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.cohnFrom_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_exists_cohn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.cohn_middle_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.cohn_node_charRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_exists_charRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_charRoot_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_triple_unique_of_charRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_collision_unitary_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.no_nontrivial_coprime_split_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_unique_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_unique_two_mul_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_hensel_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.exists_markov_ordered_charRoot' depends on axioms: [propext]
+'MarkovUnicity.collision_sq_congruences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.collision_reduced_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.omegaNorm_vieta_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_collision_vieta_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_odd_mod_48_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_even_mod_96_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem1_odd_residue_72_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem1_odd_residue_63_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem1_odd_unitary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem1_even_unitary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem1_unitary_collision_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.cofactor_unicity_of_bound_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.cofactor_unicity_of_bound_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.corollary1_1_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.corollary1_1_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_y_unique_of_x_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.companion_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem2_1_companion_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.companionD_ne_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.companionS_ne_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem2_2_even_sum_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem2_2_companion_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem2_3_minus_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem2_3_plus_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem2_3_unicity_three_z_sub_two_eq_five_prime_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MarkovUnicity.theorem2_3_unicity_three_z_add_two_eq_five_prime_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MarkovUnicity.witness_14701_theorem2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.witness_1325_triple_escapee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_1_chebyshev_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_1_chebyshev_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_1_single_tree_123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_2_parabolic_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_2_b5_single_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_2_b5_unique_vieta_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_2_b5_all_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_3_a3_infinite_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_3_hyperbolic_b_neg30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_3_hyperbolic_b_neg132' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_3_hyperbolic_b_neg3118494' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.theorem3_3_middle_flip_bridge_1_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.frobeniusMarkovUnicity_iff' depends on axioms: [propext]
+
+# 第一部分 lake env lean 退出码: 0
+
+# 第二部分:上游 Verify.lean(逐声明核对,167 个公开声明)。命令: bash scripts/build.sh check lean/MarkovUnicity/Verify.lean
+# 完整输出在 /tmp/markov-port-unicity/check-verify.log;此处只摘录统计。
+# 依赖公理的声明数: 143;不依赖任何公理的声明数: 24
+# 出现的公理及次数:
+#       102 Classical.choice
+#       141 propext
+#       111 Quot.sound
+# 合格线:只出现 propext / Classical.choice / Quot.sound。
+#
+# 第三部分:禁止记号扫描(同 scripts/build.sh 的规则:去掉 -- 行注释后查 sorry/admit/axiom/native_decide)
+# 命中数: 0
