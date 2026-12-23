@@ -1,0 +1,44 @@
+# tau 公理检查(移植件)
+# 时间: 2026-12-24T00:35:48+08:00
+# 构建目录: /mnt/mldata/math/markov-lean
+# 工具链: leanprover/lean4:v4.36.0
+# lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# 命令: cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-port-tau/axioms-tau.lean
+# 检查文件内容:
+#   import TauCeti
+#   #print axioms TauCeti.markoffForm_markoffVieta
+#   #print axioms TauCeti.markoffVieta_involutive
+#   #print axioms TauCeti.markoffVieta_apply_self_mul_self
+#   #print axioms TauCeti.markoffVieta_mem_positiveMarkoffTriples_iff
+#   #print axioms TauCeti.three_mul_mul_sub_le_of_markoff
+#   #print axioms TauCeti.markoffVieta_apply_self_lt
+#   #print axioms TauCeti.mem_positiveMarkoffTriples_iff_exists_foldr
+#   #print axioms TauCeti.markoffGraph_connected
+#   #print axioms TauCeti.markoffGraph_isRegularOfDegree
+#   #print axioms TauCeti.markoffGraph_isAcyclic
+#   #print axioms TauCeti.markoffGraph_isTree
+#   #print axioms TauCeti.pairwise_isCoprime_of_mem_positiveMarkoffTriples
+#   #print axioms TauCeti.gcd_eq_one_of_mem_positiveMarkoffTriples
+#   #print axioms TauCeti.markoffVieta_markoffVieta
+#   #print axioms TauCeti.markoffVieta_comp_perm
+#   #print axioms TauCeti.markoffGraph_adj
+
+'TauCeti.markoffForm_markoffVieta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffVieta_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffVieta_apply_self_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffVieta_mem_positiveMarkoffTriples_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.three_mul_mul_sub_le_of_markoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffVieta_apply_self_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.mem_positiveMarkoffTriples_iff_exists_foldr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffGraph_isRegularOfDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffGraph_isAcyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffGraph_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.pairwise_isCoprime_of_mem_positiveMarkoffTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.gcd_eq_one_of_mem_positiveMarkoffTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffVieta_markoffVieta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffVieta_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffGraph_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# lake env lean 结束: 2026-12-24T00:35:52+08:00,退出码: 0

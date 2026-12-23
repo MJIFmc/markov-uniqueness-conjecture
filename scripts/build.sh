@@ -6,7 +6,7 @@
 #   scripts/build.sh module <目标>...  同步后只构建指定目标(例如 `module ClusterAlgebras MarkovUnicity`);
 #                                      多代理并行时用这个,免得别人尚未写完的模块拖垮整体构建
 #   scripts/build.sh smoke            同步后单独构建冒烟模块 MarkovUniqueness.Smoke
-#   scripts/build.sh axioms           构建 MarkovUniqueness + ClusterAlgebras + MarkovUnicity 三个库,
+#   scripts/build.sh axioms           构建 MarkovUniqueness + ClusterAlgebras + MarkovUnicity + TauCeti + PaperLib,
 #                                     对根定理跑 `#print axioms`,写 evidence/axioms-<date>.txt
 #   scripts/build.sh check <file.lean> 对仓库内单个文件跑 `lake env lean <文件>`(不同步、不构建)
 #   scripts/build.sh -h | --help      显示本说明
@@ -44,6 +44,7 @@ EXPECTED_MATHLIB_REV="fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 # (MarkovUniqueness:陈述对齐引理、排序形式与无序形式的等价、对已废止字面版本的反驳;
 #  ClusterAlgebras:上游 Vieta/下降/Markov 定理与 ℕ³ 桥接;
 #  MarkovUnicity:上游互素/mod-32/特征根/酉分解/素数幂唯一与陈述等价桥接。)
+#  TauCeti:上游 Markov 图连通与是树;PaperLib:上游猜想陈述与本仓库规范陈述的等价。)
 ROOT_THEOREMS=(
   MarkovUniqueness.markov_uniqueness_iff
   MarkovUniqueness.markov_uniqueness_of_conjecture
@@ -62,6 +63,10 @@ ROOT_THEOREMS=(
   MarkovUnicity.markov_unique_prime_pow
   MarkovUnicity.markov_unique_two_mul_prime_pow
   MarkovUnicity.frobeniusMarkovUnicity_iff
+  TauCeti.markoffGraph_connected
+  TauCeti.markoffGraph_isTree
+  Markoff.isMarkovUniqueAt_iff_ordered
+  PaperLib.NumberTheory.Markoff.markovUniquenessConjecture_iff_markovUniqueness
 )
 ALLOWED_AXIOMS="propext Classical.choice Quot.sound"
 FORBIDDEN_RE='\b(sorry|admit|axiom|native_decide)\b'
@@ -204,7 +209,7 @@ scan_sources() {
 
 do_axioms() {
   local rc chk out used bad missing=0 t a
-  do_build MarkovUniqueness ClusterAlgebras MarkovUnicity
+  do_build MarkovUniqueness ClusterAlgebras MarkovUnicity TauCeti PaperLib
   rc=$?
   [[ "$rc" -eq 0 ]] || return "$rc"
   mkdir -p "$EVIDENCE" || { log "无法创建 $EVIDENCE"; return 2; }
@@ -214,6 +219,8 @@ do_axioms() {
     printf 'import MarkovUniqueness\n'
     printf 'import ClusterAlgebras\n'
     printf 'import MarkovUnicity\n'
+    printf 'import TauCeti\n'
+    printf 'import PaperLib\n'
     for t in "${ROOT_THEOREMS[@]}"; do printf '#print axioms %s\n' "$t"; done
   } > "$chk"
   {
@@ -235,7 +242,10 @@ do_axioms() {
   for t in "${ROOT_THEOREMS[@]}"; do
     grep -q "^'$t'" "$out" || { log "根定理 $t 没有出现在公理输出里"; missing=1; }
   done
-  used="$(sed -n "s/^'[^']*' depends on axioms: \[\(.*\)\]$/\1/p" "$out" \
+  # Lean 会把长名字的公理列表折行,先把整个文件并成一行再抽取,否则折行的声明会被漏检。
+  used="$(tr '\n' ' ' < "$out" \
+    | grep -o "'[^']*' depends on axioms: \[[^]]*\]" \
+    | sed "s/^'[^']*' depends on axioms: \[//; s/\]$//" \
     | tr ',' '\n' | sed 's/^ *//; s/ *$//' | sort -u)"
   bad=""
   for a in $used; do

@@ -1,0 +1,66 @@
+# paperlib 公理检查(移植件)
+# 时间: 2026-12-24T00:36:13+08:00
+# 构建目录: /mnt/mldata/math/markov-lean
+# 工具链: leanprover/lean4:v4.36.0
+# lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# 命令: cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-port-tau/axioms-paperlib.lean
+# 检查文件内容:
+#   import PaperLib
+#   #print axioms Markoff.MarkovUniquenessConjecture
+#   #print axioms Markoff.IsMarkovUniqueAt
+#   #print axioms Markoff.isMarkovUniqueAt_iff_ordered
+#   #print axioms Markoff.isMarkovUniqueAt_iff_subsingleton
+#   #print axioms Markoff.isMarkovUniqueAt_iff
+#   #print axioms Markoff.markovUniquenessConjecture_iff
+#   #print axioms Markoff.markovUniquenessConjecture_iff_existsUnique
+#   #print axioms Markoff.markovUniquenessConjecture_iff_exists_perm
+#   #print axioms Markoff.ordered_markoff_eq_of_le_six
+#   #print axioms Markoff.isMarkovUniqueAt_of_le_five
+#   #print axioms Markoff.isMarkovNumber_iff_exists_ordered
+#   #print axioms Markoff.infinite_markovNumbers
+#   #print axioms PaperLib.NumberTheory.Markoff.markoffUniquenessConjecture_iff_ordered
+#   #print axioms PaperLib.NumberTheory.Markoff.markovUniquenessConjecture_iff_markovUniqueness
+#   #print axioms Markoff.one_mem_markovNumbers
+#   #print axioms Markoff.two_mem_markovNumbers
+#   #print axioms Markoff.five_mem_markovNumbers
+#   #print axioms Markoff.thirteen_mem_markovNumbers
+#   #print axioms Markoff.twentyNine_mem_markovNumbers
+#   #print axioms Markoff.thirtyFour_mem_markovNumbers
+#   #print axioms PaperLib.NumberTheory.Markoff.markoffUniquenessAt_thirteen
+#   #print axioms PaperLib.NumberTheory.Markoff.markoffUniquenessAt_twenty_nine
+#   #print axioms Markoff.exists_positiveMarkoffTriples_mem_not_perm
+#   #print axioms Markoff.exists_markoffSet_distinct_same_max
+
+'Markoff.MarkovUniquenessConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.IsMarkovUniqueAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.isMarkovUniqueAt_iff_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.isMarkovUniqueAt_iff_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.isMarkovUniqueAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.markovUniquenessConjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.markovUniquenessConjecture_iff_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.markovUniquenessConjecture_iff_exists_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.ordered_markoff_eq_of_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.isMarkovUniqueAt_of_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.isMarkovNumber_iff_exists_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.infinite_markovNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperLib.NumberTheory.Markoff.markoffUniquenessConjecture_iff_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PaperLib.NumberTheory.Markoff.markovUniquenessConjecture_iff_markovUniqueness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Markoff.one_mem_markovNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.two_mem_markovNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.five_mem_markovNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.thirteen_mem_markovNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.twentyNine_mem_markovNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.thirtyFour_mem_markovNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperLib.NumberTheory.Markoff.markoffUniquenessAt_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperLib.NumberTheory.Markoff.markoffUniquenessAt_twenty_nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Markoff.exists_positiveMarkoffTriples_mem_not_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.exists_markoffSet_distinct_same_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# lake env lean 结束: 2026-12-24T00:36:19+08:00,退出码: 0

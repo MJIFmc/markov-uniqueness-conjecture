@@ -1,15 +1,34 @@
 # MarkovUniqueness 公理检查
-# 时间: 2026-12-24T00:22:07+08:00
+# 时间: 2026-12-24T00:38:14+08:00
 # 构建目录: /mnt/mldata/math/markov-lean
 # 工具链: leanprover/lean4:v4.36.0
 # lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 # mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-# 命令: (cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-lean-env/axioms-check-4035432.lean)
-# 根定理: MarkovUniqueness.markov_uniqueness_iff MarkovUniqueness.markov_uniqueness_of_conjecture MarkovUniqueness.markov_uniqueness_unordered_iff MarkovUniqueness.not_literal_ordered_statement
+# 命令: (cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-lean-env/axioms-check-4091821.lean)
+# 根定理: MarkovUniqueness.markov_uniqueness_iff MarkovUniqueness.markov_uniqueness_of_conjecture MarkovUniqueness.markov_uniqueness_unordered_iff MarkovUniqueness.not_literal_ordered_statement ClusterAlgebras.IsMarkovTriple.markovMove ClusterAlgebras.isMarkovTriple_markovMoveSeq_one ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt ClusterAlgebras.IsMarkovTriple.exists_markovMoveSeq_eq ClusterAlgebras.isMarkovTriple_fin_iff MarkovUnicity.markov_pairwise_coprime MarkovUnicity.markov_even_mod_32 MarkovUnicity.markov_vieta_descend MarkovUnicity.markov_triple_unique_of_charRoot MarkovUnicity.markov_collision_unitary_split MarkovUnicity.markov_unique_prime_pow MarkovUnicity.markov_unique_two_mul_prime_pow MarkovUnicity.frobeniusMarkovUnicity_iff TauCeti.markoffGraph_connected TauCeti.markoffGraph_isTree Markoff.isMarkovUniqueAt_iff_ordered PaperLib.NumberTheory.Markoff.markovUniquenessConjecture_iff_markovUniqueness
 
 'MarkovUniqueness.markov_uniqueness_iff' depends on axioms: [propext]
 'MarkovUniqueness.markov_uniqueness_of_conjecture' depends on axioms: [propext]
 'MarkovUniqueness.markov_uniqueness_unordered_iff' depends on axioms: [propext]
 'MarkovUniqueness.not_literal_ordered_statement' depends on axioms: [propext]
+'ClusterAlgebras.IsMarkovTriple.markovMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.isMarkovTriple_markovMoveSeq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.IsMarkovTriple.exists_markovMoveSeq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.isMarkovTriple_fin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_pairwise_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_even_mod_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_vieta_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_triple_unique_of_charRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_collision_unitary_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_unique_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.markov_unique_two_mul_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUnicity.frobeniusMarkovUnicity_iff' depends on axioms: [propext]
+'TauCeti.markoffGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.markoffGraph_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Markoff.isMarkovUniqueAt_iff_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperLib.NumberTheory.Markoff.markovUniquenessConjecture_iff_markovUniqueness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 
-# lake env lean 结束: 2026-12-24T00:22:11+08:00,退出码: 0
+# lake env lean 结束: 2026-12-24T00:39:03+08:00,退出码: 0
