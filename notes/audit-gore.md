@@ -159,6 +159,12 @@ $$4\bigl(x_+^2+R^2+J^2-3x_+RJ\bigr)=(3RJ+K)^2+4R^2+4J^2-6RJ(3RJ+K)=K^2-(9R^2-4)J
 
 (5) 由 (3)(4)。∎
 
+> **补充（2026-12-24，lean-gore 形式化时发现）**：有限判据 G1′ 的"小解 ⟺ 最小元"**不需要 Markov 树**，
+> 可初等证明：小解界迫使 $J\le R$ 且 $\min(x_-,x_+)\le R$，故 $(\min,J,R)$ 已是以 $R$ 为最大元的三元组；
+> 若 $\min<J$，则 $R^2-J^2(3R-2)=(\min-J)(3JR-\min-J)<0$，与小解界矛盾。已在 Lean 中机检：
+> `min_of_small_pell`、`maxTriple_iff_small_pell`、`markovUniquenessConjecture_iff_small_pell_unique`
+> （`lean/MarkovUniqueness/PellDictionary.lean`）。因此 G1′ 现在是完整的机检等价，不只易方向。
+
 **[定理 G1′（有限判据）]** R 的唯一性 $\iff$ 方程 $K^2-(9R^2-4)J^2=-4R^2$ 在 $0<J\le\lfloor R/\sqrt{3R-2}\rfloor$ 内恰有一个解。这是"每个 R 一个有限检验"，不是证明。
 
 **[定理 G2（论文的 Mathematica 观察之一其实可证）]** 方程有解 $\iff$ R 是 Markov 数。证明：有解 $\Rightarrow$ 由 G1(1) 得含 R 的三元组；若 R 不是其最大元，则父三元组仍含 R（排序 $(a,b,c)$ 的父为 $(a,3ab-c,b)$，含 $a,b$），沿树下降到根即得最大元为 R 的三元组。反向由 G1(2)。∎（用到 Markov 定理"所有解都在树上"。）

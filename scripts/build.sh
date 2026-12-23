@@ -57,6 +57,13 @@ ROOT_THEOREMS=(
   MarkovUniqueness.eq_of_dvd_cross
   MarkovUniqueness.pairwise_coprime
   MarkovUniqueness.odd_prime_dvd_mod_four
+  MarkovUniqueness.pellSol_iff_markov
+  MarkovUniqueness.pellStep_spec
+  MarkovUniqueness.maxTriple_iff_small_pell
+  MarkovUniqueness.collision_iff_two_small_pell
+  MarkovUniqueness.isUniqueMarkov_iff_small_pell_unique
+  MarkovUniqueness.pellSolSet_eq_elements
+  MarkovUniqueness.markovUniquenessConjecture_iff_small_pell_unique
   ClusterAlgebras.IsMarkovTriple.markovMove
   ClusterAlgebras.isMarkovTriple_markovMoveSeq_one
   ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt
