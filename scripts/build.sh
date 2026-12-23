@@ -44,7 +44,8 @@ EXPECTED_MATHLIB_REV="fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 # (MarkovUniqueness:陈述对齐引理、排序形式与无序形式的等价、对已废止字面版本的反驳;
 #  ClusterAlgebras:上游 Vieta/下降/Markov 定理与 ℕ³ 桥接;
 #  MarkovUnicity:上游互素/mod-32/特征根/酉分解/素数幂唯一与陈述等价桥接。)
-#  TauCeti:上游 Markov 图连通与是树;PaperLib:上游猜想陈述与本仓库规范陈述的等价。)
+#  TauCeti:上游 Markov 图连通与是树;PaperLib:上游猜想陈述与本仓库规范陈述的等价。
+#  注意:名字里带撇号(如 isCharRoot')的条目必须用双引号包起来,否则 bash 会把它当成引号起点。
 ROOT_THEOREMS=(
   MarkovUniqueness.markov_uniqueness_iff
   MarkovUniqueness.markov_uniqueness_of_conjecture
@@ -76,12 +77,12 @@ ROOT_THEOREMS=(
   MarkovUniqueness.gap_sq_bound
   MarkovUniqueness.gap_ge_two
   MarkovUniqueness.window_defect_bound
-  MarkovUniqueness.existsUnique_isCharRoot'
+  "MarkovUniqueness.existsUnique_isCharRoot'"
   MarkovUniqueness.charRoot_left_child
   MarkovUniqueness.charRoot_right_child
   MarkovUniqueness.quadForm_child_reflected
-  MarkovUniqueness.isCharRoot'_lower_poly
-  MarkovUniqueness.isCharRoot'_lower_rational
+  "MarkovUniqueness.isCharRoot'_lower_poly"
+  "MarkovUniqueness.isCharRoot'_lower_rational"
   ClusterAlgebras.IsMarkovTriple.markovMove
   ClusterAlgebras.isMarkovTriple_markovMoveSeq_one
   ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt
