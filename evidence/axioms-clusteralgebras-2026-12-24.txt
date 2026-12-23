@@ -1,0 +1,63 @@
+# ClusterAlgebras(Markov 三元组移植件)公理检查
+# 时间: 2026-12-24T00:32:10+08:00
+# 构建目录: /mnt/mldata/math/markov-lean(仓库 lean/ 的 rsync 副本)
+# 工具链: leanprover/lean4:v4.36.0
+# lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# 上游: https://github.com/AxiomMath/ClusterAlgebras HEAD c597eceb9b394614005208ea9c62fd4cfff7b589 (2026-11-17)
+#   ClusterAlgebras/NumberTheory/MarkovTriples.lean blob 7213f0ce1c65728fbd0b8eed214c6c457dc89146
+#   ClusterAlgebras/Attr.lean blob ea074c44cc7068dbf985b3a435ad85db10985203;LICENSE blob 57bc88a15a0ee8266c259b2667e64608d3f7e292(Apache-2.0)
+# 被检定理(前 4 条为上游定理,后 5 条为 MarkovTriplesBridge.lean 中的对齐/后承定理):
+#   ClusterAlgebras.IsMarkovTriple.markovMove, ClusterAlgebras.isMarkovTriple_markovMoveSeq_one,
+#   ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt, ClusterAlgebras.IsMarkovTriple.exists_markovMoveSeq_eq,
+#   ClusterAlgebras.isMarkovTriple_fin_iff, ClusterAlgebras.exists_vieta, ClusterAlgebras.isMarkovTriple_vieta,
+#   ClusterAlgebras.sq_add_sq_lt_sq_of_max, ClusterAlgebras.exists_markovMoveSeq_eq_nat
+# 合格线:只出现 propext / Classical.choice / Quot.sound
+# 命令: (cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-port-axiom/axioms.lean)
+
+'ClusterAlgebras.IsMarkovTriple.markovMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.isMarkovTriple_markovMoveSeq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.IsMarkovTriple.exists_markovMoveSeq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.isMarkovTriple_fin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.exists_vieta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.isMarkovTriple_vieta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.sq_add_sq_lt_sq_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClusterAlgebras.exists_markovMoveSeq_eq_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# lake env lean 结束: 2026-12-24T00:32:16+08:00,退出码: 0
+
+# 附:最终一次 `bash scripts/build.sh module ClusterAlgebras` 的完整输出(2026-12-24)
+== 2026-12-24T00:31:49+08:00 rsync /mnt/f/AI-math/markov-uniqueness/lean/ → /mnt/mldata/math/markov-lean/
+.d..t...... ./
+>fcst...... ClusterAlgebras.lean
+.d..t...... ClusterAlgebras/
+>f+++++++++ ClusterAlgebras/LICENSE
+== rsync 退出码 0
+== 工具链 leanprover/lean4:v4.36.0,mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842,与预编译缓存一致
+== 2026-12-24T00:31:49+08:00 预检:lake build --no-build Mathlib(只查 trace,不编译)
+All targets up-to-date (18249 jobs).
+== 预检退出码 0
+== 2026-12-24T00:31:53+08:00 cd /mnt/mldata/math/markov-lean && lake build ClusterAlgebras
+⚠ [2119/2233] Replayed ClusterAlgebras.NumberTheory.MarkovTriples
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Data.Fintype.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2120/2233] Ran ClusterAlgebras.NumberTheory.MarkovTriples:irArts
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Data.Fintype.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClusterAlgebras/NumberTheory/MarkovTriples.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18260] Replayed MarkovUniqueness.Conjecture
+warning: MarkovUniqueness/Conjecture.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18260] Ran MarkovUniqueness.Conjecture:irArts
+warning: MarkovUniqueness/Conjecture.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18258/18260] Built ClusterAlgebras (3.3s)
+Build completed successfully (18260 jobs).
+== lake build 退出码 0
+EXIT=0

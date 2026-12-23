@@ -1,5 +1,5 @@
 name = "MarkovUniqueness"
-defaultTargets = ["MarkovUniqueness"]
+defaultTargets = ["MarkovUniqueness", "ClusterAlgebras"]
 
 # Mathlib is pinned to the commit the prebuilt copy in the build directory was
 # compiled from (the v4.36.0 release). The Lean version in lean-toolchain is the
