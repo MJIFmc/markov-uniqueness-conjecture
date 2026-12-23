@@ -17,7 +17,7 @@
 
 ```bash
 bash scripts/build.sh                 # 构建五个库（v4.36.0 + mathlib fc4f59e…，预编译）
-bash scripts/build.sh axioms          # 41 条根定理的 #print axioms + 禁止记号扫描 → evidence/axioms-<date>.txt
+bash scripts/build.sh axioms          # 47 条根定理的 #print axioms + 禁止记号扫描 → evidence/axioms-<date>.txt
 bash scripts/build.sh module <目标>…  # 多代理并行时只构建指定目标
 python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证书检验器
 ```
@@ -30,6 +30,7 @@ python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证�
 | `MarkovUniqueness.Collision` | 本仓库（笔记 D2/D4/D5a/D5d/N1'） | `descent`、`descent_eq_iff`、`middle_le_half_max`、`collision_cross`、`eq_of_dvd_cross`、`pairwise_coprime`、`odd_prime_dvd_mod_four` |
 | `MarkovUniqueness.PellDictionary` | 本仓库（Gore 审计的字典 G1/G1′） | `pellSol_iff_markov`、`pellStep_spec`、`maxTriple_iff_small_pell`、`collision_iff_two_small_pell`、`isUniqueMarkov_iff_small_pell_unique`、**`markovUniquenessConjecture_iff_small_pell_unique`** |
 | `MarkovUniqueness.Identity` | 本仓库（笔记 R1、间隙关系、窗口整数形式） | `gap_relation`、`gap_gt`、`small_window_int`、`frobenius_identity`、`no_mixed_sign`、`sq_dvd_cross` |
+| `MarkovUniqueness.Gap` | 本仓库（笔记 G3、G9′） | `gap_core_identity`、`gap_bound`、`window_three`、`gap_sq_bound`、`gap_ge_two`、`window_defect_bound` |
 | `ClusterAlgebras` | AxiomMath（Apache-2.0） | Vieta 变换、最大坐标下降、Markov 定理 |
 | `MarkovUnicity` | mathdiscoveries/markov-unicity（Apache-2.0，**AI 生成、未经人类审稿**） | `markov_unique_prime_pow`、`markov_unique_two_mul_prime_pow`、`markov_triple_unique_of_charRoot`、`markov_collision_unitary_split`、`theorem1_unitary_collision_bounds`、桥接 `frobeniusMarkovUnicity_iff` |
 | `TauCeti` | TauCetiProject（Apache-2.0） | `markoffGraph_connected`、`markoffGraph_isTree` |
@@ -58,7 +59,7 @@ python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证�
 | R2：平方整除 $R^2\mid xy'-x'y$、$S^2\mid yy'-xx'$ 等 | 同上；奇除数部分已形式化 `MarkovUniqueness.sq_dvd_cross` | 笔记未复核 |
 | R4：显式双轨道范数方程 | 同上 | 未复核 |
 | R5：$\beta_1/\beta_2$ 非整（"单位轨道"论证被否定） | 同上 | 未复核 |
-| 间隙核心恒等式与 G3：$\gamma(3ma+2b)=S_J(b^2-a^2)$，$b^2-a^2\ge\frac{3\sqrt3}{2}a\sqrt m$；$b\ge a+2$；G9′；$(a+b)\mid\gamma(3m-2)$ | `notes/attack-gap.md` | sympy Gröbner 机检 22/22；未复核、未形式化（task-24 进行中） |
+| 间隙核心恒等式与 G3：$\gamma(3ma+2b)=S_J(b^2-a^2)$，$b^2-a^2\ge\frac{3\sqrt3}{2}a\sqrt m$；$b\ge a+2$；G9′；$(a+b)\mid\gamma(3m-2)$ | `notes/attack-gap.md`；已形式化 `MarkovUniqueness.Gap` | 笔记未复核；形式化陈述已机检 |
 | N6/G-1：Gore 的"只有一条链"等价于猜想 | `notes/audit-gore.md` §5 | $N(R)=O(R)$ 独立枚举成立；步骤顺序可改写 |
 | $p^e$、$2p^e$ 唯一（笔记 D5e/D5f） | `notes/attack-descent.md` | **笔记里的证明无效**；陈述为真（移植件已机检），替代证明见 `notes/review-notes.md` §A |
 | 缺陷不等式 $0<f(a)+f(b)-f(c)<2/c^2$ | `notes/attack-descent.md` | 证明成立；与下降性质等价，**不能推出唯一性**；§9.2 应降为启发式 |
@@ -101,12 +102,12 @@ lead 早先的"近边界"启发式（$b=a+1$、$J_1\approx a^2$、$m\approx3a^2(
 
 1. **小窗口间隙分析**（task-22 已完成一轮）：核心恒等式、G3（$b^2-a^2\ge\frac{3\sqrt3}{2}a\sqrt m$）、
    $b\ge a+2$、G9′、$(a+b)\mid\gamma(3m-2)$ 已得；最小间隙枚举（$a\le3$、$b\le60$）0 配置。
-   下一步：把这些界与 R2 平方整除、R4 范数方程、NE-sign、Pell 整性叠加，找无条件矛盾；形式化见 `Gap.lean`（task-24，进行中）。
+   下一步：把这些界与 R2 平方整除、R4 范数方程、NE-sign、Pell 整性叠加，找无条件矛盾；已形式化 `Gap.lean`。
 2. **把必要条件叠加成排除定理**：理想论刻画 + NE-sign + R2 对 $\tilde m=pq$（两个不同奇素数）能否给出无条件矛盾？
    这是"最小未覆盖情形"，比一般情形更可能先解决。
 3. **改进指数**：任何 $\min(R,S)\ge m^{1/2+\varepsilon}$ 的界即证猜想。NC-B（Baragar 型）已证明太弱，不必重复。
-4. **形式化**：已完成 `Collision.lean`、`PellDictionary.lean`、`Identity.lean`；进行中：区间界（`CharRoot.lean`，
-   已得定义、递推、半边传播恒等式，界本身未证）、间隙界（`Gap.lean`）。形式化常能暴露笔记里的隐藏错误
+4. **形式化**：已完成 `Collision.lean`、`PellDictionary.lean`、`Identity.lean`、`Gap.lean`；进行中：区间界
+   （`CharRoot.lean`，已得定义、递推、半边传播恒等式，界本身未证）。形式化常能暴露笔记里的隐藏错误
    （本轮已抓到三处：N1' 的 $z'\le x$、N7 的奇性前提、弱界 $382/1000$）。
 5. **计算**：检验器已排除 $m\le10^{12}$ 的全部 Markov 数（前提是区间界、NE-sign、C4 三条未形式化引理）；
    继续扩大范围只是证据，不是证明。

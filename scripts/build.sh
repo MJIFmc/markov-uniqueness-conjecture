@@ -70,6 +70,12 @@ ROOT_THEOREMS=(
   MarkovUniqueness.frobenius_identity
   MarkovUniqueness.no_mixed_sign
   MarkovUniqueness.sq_dvd_cross
+  MarkovUniqueness.gap_core_identity
+  MarkovUniqueness.gap_bound
+  MarkovUniqueness.window_three
+  MarkovUniqueness.gap_sq_bound
+  MarkovUniqueness.gap_ge_two
+  MarkovUniqueness.window_defect_bound
   ClusterAlgebras.IsMarkovTriple.markovMove
   ClusterAlgebras.isMarkovTriple_markovMoveSeq_one
   ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt
