@@ -1,7 +1,7 @@
 # literature/recent.md —— 2018–2026 文献核实记录（任务板 task-2，负责人 lit-recent）
 
 - 核查日期：2026-12-24（北京时间）。检索与抓取脚本、原始 JSON、LaTeX 源码均在 `/tmp/markov-lit-recent/`（见 §9）。
-- 核查方式：arXiv 搜索页（脚本 `axsearch.py`，20 组关键词 × all/title 字段）、arXiv abs 页（脚本 `absfetch.py` → `abs.jsonl`，共 45 篇）、arXiv e-print LaTeX 源码（21 篇）、Crossref API、GitHub API（`gh`）、`web_search`。
+- 核查方式：arXiv 搜索页（脚本 `axsearch.py`，23 组关键词 × all/title 字段）、arXiv abs 页（脚本 `absfetch.py` → `abs.jsonl`，共 45 篇）、arXiv e-print LaTeX 源码（21 篇）、Crossref API、GitHub API（`gh`）、`web_search`。
 - 核实等级沿用 `literature/README.md`：`[已核实-原文]` 读过 LaTeX 源码中的定理；`[已核实-摘要]` 读过 abs 页摘要与书目；`[待核]` 仅来自 arXiv 搜索列表或二手引用。
 - **未能使用的交叉核对渠道**：OpenAlex API（HTTP 429，共享 IP 当日配额耗尽）、Semantic Scholar API（HTTP 429）、Zenodo（`zenodo.org` 连接被拒）。凡依赖这些渠道的信息均标 `[待核]`。
 - 断言分级：行首 `[定理]` / `[已验证]` / `[待验证]` / `[猜想]`，`[推断]` 单独成段。
@@ -15,8 +15,9 @@
    - Banaian–Huang, arXiv:2604.17445 引言："The conjecture remains open today, although interesting solutions to partial results have been plentiful."（`[已核实-原文]`）
    - Heffern, hexagon:2611.00410 摘要："The general unicity problem remains open."（`[已核实-原文]`）
    - google-deepmind/formal-conjectures 于 2026-12-10 合并的 `MarkovNumbers.lean` 模块注释："…has been verified by computer for all c ≤ 10^500000, but no proof is known."（`[已核实-原文]`）
+   - Silverman, *The Markoff Equation: Past, Present, Future*, Notices Amer. Math. Soc. **73** (2026), no. 5, DOI 10.1090/noti3336（Crossref 书目已核实；正文未读，`[待核]`）。据 `mathdiscoveries/markov-unicity` 的 README 引述，该综述确认猜想仍未解决。
 2. **[已验证]** 2026 年出现两篇互相独立的**大范围计算验证**（都不是证明）：Tan–Zhang, arXiv:2611.01007（z ≤ 10^500000，约 2.4×10^11 个三元组）；Heffern, hexagon:2611.00410（前 10^12 个 Markov 值）。见 §2.2、§2.3。
-3. **[已验证]** 唯一一篇**声称解决**猜想的 arXiv 论文是 Gore, arXiv:2506.04299（math.GM，v2 2025-08-26，无期刊引用）。其 §3 的论证在"广义 Pell 方程只有单一解轨道"一步有缺口，见 §2.1。**`[推断]`**：该缺口等价于猜想本身，论证因此是循环的；这一判断需要独立复核。
+3. **[已验证]** 唯一一篇**声称解决**猜想的 arXiv 论文是 Gore, arXiv:2506.04299（math.GM，v2 2025-08-26，无期刊引用）。其 §3 的论证在"广义 Pell 方程的解集只有一条链"一步有缺口，见 §2.1。**`[推断]`**：该缺口等价于猜想本身，论证因此是循环的；这一判断需要独立复核。
 4. **[已验证]** "算术张量几何"（arithmetic tensor geometry）是 OpenAI 于 2026-12 发布的预印本（`openai/math` 仓库，family 382），研究张量网络在数域各嵌入处的共享指标成本下界。**在其正文与整个仓库目录中没有找到任何与 Markov 方程或唯一性猜想相关的内容**。见 §5。
 5. **[已验证]** 2024–2026 年与猜想直接相关的**部分结果**主要有三类：(a) k-广义 Markov 数的素数幂唯一性（Gyoda–Maruyama, arXiv:2312.07329）；(b) Markov 纤维（同一 Markov 数对应的简单闭测地线个数）的对数平方上界（Doan–Li–Nguyen, arXiv:2605.14574）；(c) k-Markov 数满足 Aigner 三猜想（Banaian, arXiv:2512.04026）。见 §3。
 
@@ -144,7 +145,11 @@
 
 **Banaian–Huang**, *Orderings of Generalized k-Markov Numbers*, arXiv:2604.17445v1。摘要："We classify lines along which the generalized k-Markov numbers grow monotonically… This gives evidence that a k-version of Frobenius' uniqueness conjecture, which has been proposed by Gyoda and Maruyama, could be true."（`[已核实-摘要]`）
 
-**Gaster**, *Boundary slopes for the Markov ordering on relatively prime pairs*, Adv. Math. **403** (2022) 108377, DOI 10.1016/j.aim.2022.108377（Crossref）。**[待核]**：未读到原文；Risager (2610.36069) 把它列为"Frobenius 猜想的近期进展"之一。
+**Gaster**, *Boundary slopes for the Markov ordering on relatively prime pairs*, arXiv:2107.13499v2（v1 2021-07-28，v2 2021-08-09；v2 修正了 v1 第 4 节的一个错误）；Adv. Math. **403** (2022) 108377, DOI 10.1016/j.aim.2022.108377（Crossref）。
+
+> Theorem（label `thm:main thm`）. Let r ∈ ℚ, σ₋ = −log(3/2 + √5/2) / log(3/2 + (3/10)√5) ≈ −1.2417, and σ₊ = −log(3/2 + (3/4)√2) / log(4/3 + (2/3)√2) ≈ −1.1432. (i) If r < σ₋, then ≺_M is monotone decreasing with q along lines of slope r. (ii) If r > σ₊, then ≺_M is monotone increasing with q along lines of slope r. (iii) If r ∈ (σ₋, σ₊), there exist lines of slope r along which ≺_M is not monotone.
+
+（源文件；摘要："Our main theorem is a characterization of slopes along which the Markov ordering is monotone with respect to q, confirming conjectures of Lee-Li-Rabideau-Schiffler that refine conjectures of Aigner. The main tool is an explicit computation of the slopes at the corners of the stable norm ball for the modular torus." 这把 LLRS 的 −5/4 与 −8/7 收紧为精确阈值 σ₋ ≈ −1.2417、σ₊ ≈ −1.1432。`[已核实-原文]`）
 
 ### 3.2 双曲几何 / 计数
 
@@ -206,7 +211,7 @@
 > Lemma 7.1. Let T be a real Markov tree with every edge positively directed away from the root … Suppose its base triple (s₀,u₀,t₀) has s₀, u₀, t₀ all distinct. Then T has no repeated numbers exactly when it has uniqueness.
 > Theorem 10.11（label `thm-rat`）. Let T be a rising tree with D = 4 or a leveling tree, so it is rational or irrational. Then (a) T has repeated numbers if and only if it is rational, (b) T has uniqueness if and only if it is irrational.
 
-（源文件 `markov-number-patterns.tex`；§7.1 原文对"uniqueness"的定义："if there are two increasing triples a ≤ b ≤ c and a′ ≤ b′ ≤ c then a = a′"——注意这是对一般 D 的树定义的唯一性，经典 D = 0 情形是"a = a′, b = b′"。）
+（源文件 `markov-number-patterns.tex`；§7.1 原文对"uniqueness"的定义："if there are two increasing triples a ≤ b ≤ c and a′ ≤ b′ ≤ c then a = a′"——这是对一般 D 的树定义的唯一性，只写 a = a′。`[推断]` 对经典 D = 0 情形这与"a = a′ 且 b = b′"等价，因为固定 a、c 后 Markov 方程的根 b 与 3ac − b 中只有一个不超过 c。）
 
 **Urzúa–Zúñiga**, *The birational geometry of Markov numbers*, arXiv:2310.17957v3；Moscow Math. J. **25** (2025) 197–248, DOI 10.17323/1609-4514-2025-25-2-197-248（Crossref）。
 
@@ -361,7 +366,7 @@
   1. `atg_main.tex` 全文中 `markov|markoff` 只命中 1 次（第 3461 行 "Such a choice exists by Markov's inequality"），指的是分析学里的 Markov 不等式。
   2. `openai/math` 的 `CONTENTS.md`（675,875 字节）中 `Markov` 只出现在 Banach 空间的 "Markov type / Markov cotype" 条目（family 327、332），没有任何 Markov 数、Markoff 方程或 Frobenius 猜想的条目。
   3. GitHub 代码搜索（`gh api search/code`）：`"Markov equation"` 在 `openai/math` 中 0 命中；`Markoff` 8 命中，全部在其它预印本的参考文献或引言里（例如 *Integral points on character varieties of curves* 的引言提到 Ghosh–Sarnak 关于 Markoff 三次曲面族的结果），与唯一性猜想无关。
-- **[已验证]** arXiv 全字段检索 "arithmetic tensor geometry" 得 32 条，其中 2026-12 的新论文包括 2612.36054、2612.34957、2612.31998、2612.31374、2612.25854、2612.24943、2612.21913、2611.30682 等；这些是 OpenAI 理论发布后出现的跟进论文：2612.36054（Gao，摘要以 "In OpenAI's arithmetic …" 开头）、2612.21913（Feng，同上）、2612.31374（He，用它证明丢番图四元组的正则性猜想）、2612.31998、2612.24943。**没有一篇涉及 Markov 方程**（读了搜索列表中的摘要，`[已核实-摘要]`）。
+- **[已验证]** arXiv 全字段检索 "arithmetic tensor geometry" 得 32 条。读了搜索列表摘要的 2026-12 论文中，2612.36054（Gao，摘要以 "In OpenAI's arithmetic …" 开头）、2612.21913（Feng，同上）、2612.31374（He，用它处理丢番图四元组的正则性猜想）是跟进 OpenAI 理论的论文；2612.31998、2612.24943 只涉及张量/算术函数；2612.34957 标题为 "ATG for LLMs"，是借用名字的机器学习论文。**没有一篇涉及 Markov 方程**（`[已核实-摘要]`）。
 - 检索过的关键词与渠道：arXiv 全字段 "arithmetic tensor geometry"；`openai/math` 仓库 README / CONTENTS.md / main.tex 全文；GitHub 代码搜索 "Markoff"、"Markov equation"；web_search `"arithmetic tensor geometry"`、`"arithmetic tensor geometry" Markov equation uniqueness`。
 - **`[推断]`** 用户把"算术张量几何"与 Markov 唯一性猜想联系起来，可能是因为它在 2026-12 的中文报道中被当作"AI 创造的新数学理论"的代表；但截至 2026-12-24，公开材料里没有它与该猜想的任何直接联系。若要建立联系，需要的是它关于"同时丢番图逼近精度"的下界能否用于 Pell 型方程的解的分布——这是我的猜测，没有文献支持。
 
@@ -413,6 +418,7 @@
   3. Yasutomi, arXiv:2609.32450：替换生成的连分数的 Lagrange 常数的排序与单射（Markov 唯一性的类比）。`[已核实-摘要]`
   4. De Luca–Edson–Zamboni, arXiv:2105.00496（Mathematika 69 (2023)）：continuant 极值与 Markoff 性质。`[已核实-摘要]`
   5. Cha–Kim–Sim, arXiv:2506.08358；Kim–Sim, arXiv:2206.05441；Cha–Kim, arXiv:2610.24331：Hecke 群的 Markoff/Lagrange 谱。`[待核]`
+  6. Silverman, *The Markoff Equation: Past, Present, Future*, Notices Amer. Math. Soc. **73** (2026), no. 5, DOI 10.1090/noti3336：2026 年的综述（书目经 Crossref 核实，正文未读，`[待核]`）。
 
 ---
 
@@ -461,9 +467,9 @@
 ## 8. 最可能推进猜想的三条近期路线
 
 1. **排序 / 斜率方法（cluster 代数 + Markov 距离）**
-   - 出处：Lee–Li–Rabideau–Schiffler, arXiv:2010.13010（Adv. Appl. Math. 143 (2023)）；Huang, arXiv:2204.11443；Banaian, arXiv:2512.04026；Banaian–Huang, arXiv:2604.17445；Gaster, Adv. Math. 403 (2022)。
-   - 核心思想：Markov 数按 Farey 地址 p/q 索引；比较两个格点连线的斜率就能比较 Markov 数的大小；"完整的排序"等价于唯一性猜想。已证：斜率 ≥ −8/7 时递增、≤ −5/4 时递减；斜率 −6/5、−7/6 存在不单调的直线；重数上界 ⌊(5q+4p+44)/54⌋。
-   - 缺口：斜率落在 (−5/4, −8/7) 的"非单调区"没有处理；k-广义情形只是"证据"。
+   - 出处：Lee–Li–Rabideau–Schiffler, arXiv:2010.13010（Adv. Appl. Math. 143 (2023)）；Gaster, arXiv:2107.13499（Adv. Math. 403 (2022)）；Huang, arXiv:2204.11443；Banaian, arXiv:2512.04026；Banaian–Huang, arXiv:2604.17445。
+   - 核心思想：Markov 数按 Farey 地址 p/q 索引；比较两个格点连线的斜率就能比较 Markov 数的大小；"完整的排序"等价于唯一性猜想。已证：LLRS 给出斜率 ≥ −8/7 递增、≤ −5/4 递减与重数上界 ⌊(5q+4p+44)/54⌋；Gaster 用模环面稳定范数球的角点斜率把单调斜率精确刻画为 r < σ₋ ≈ −1.2417（递减）与 r > σ₊ ≈ −1.1432（递增），并证明中间区间存在不单调的直线。
+   - 缺口：单调性只沿**直线**（固定斜率）成立；"两个任意格点之间的比较"（因而完整排序与唯一性）仍未解决。k-广义情形只是"证据"。
 
 2. **双曲几何 + 稳定范数边界（McShane–Rivin 单位球）**
    - 出处：Doan–Li–Nguyen, arXiv:2605.14574；Risager, arXiv:2610.36069；Gaster–Loustau, arXiv:2008.07659；Gaster, arXiv:2312.05394。
@@ -482,7 +488,7 @@
 ### 9.1 已核实事实（均可复现）
 
 - arXiv 2018–2026 标题含 Markov/Markoff 且与数论相关的论文 92 篇（§4.1），其中 34 篇已读 abs 页摘要；另 6 篇标题不含 Markov 但相关（§4.2）。
-- 关键定理陈述（§3）逐字取自 LaTeX 源码；Crossref 给出 8 篇的期刊卷页与 DOI。
+- 关键定理陈述（§3）逐字取自 LaTeX 源码；Crossref 给出 9 篇的期刊卷页与 DOI，另有 Silverman 的 Notices 综述（DOI 10.1090/noti3336）。
 - 两篇计算验证论文的关键数字：Tan–Zhang 的缺陷引理（199/199 通过）、N(B) 与 Zagier 渐近常数的一致性（相对偏差 2×10⁻⁶）；Heffern 的 C(K)、C(L) 与 4·5^{L−2} ≤ B² < 4·5^{L−1}。
 - 三个 Lean 项目的文件内容（§7.2）。
 - OpenAI "算术张量几何" 的出处、摘要、目录与"无 Markov 内容"的检索结果（§5）。
@@ -495,7 +501,8 @@
 ### 9.3 开放问题 / 未核实项
 
 - Heffern 论文中 "in numerical order" 与 Zenodo 地址高度 2,655,727 > K = 2,565,100 的不一致（§2.3）；zenodo.org 从本机不可达。
-- 排序猜想（高度序 = 数值序）的现状：本次检索的论文中没有讨论；Gaster (2022) 的原文未读。
+- 排序猜想（高度序 = 数值序，即 m_{p/q} 的大小由 p+q 决定）的现状：本次检索的论文中没有直接讨论；Gaster (2022) 的主定理只刻画沿直线的单调性，不涉及任意两点的比较。
+- BIRS 2025 工作坊报告 *Perspectives on Markov numbers*（Fuchs–Gaster–Rabideau，<https://www.birs.ca/workshops/2025/25w5411/report25w5411.pdf>）可能含 2025 年的进展综述；本机访问返回 403，未读（`[待核]`）。
 - Kwon's comment 指出 Rabideau–Schiffler 的证明有缺口；已发表版本（Adv. Math. 370）是否修正未核。
 - OpenAlex / Semantic Scholar 交叉核对未完成（429）；引用情况未知。
 - 热带几何方向的文献覆盖可能不全（§6.3）。
