@@ -76,6 +76,12 @@ ROOT_THEOREMS=(
   MarkovUniqueness.gap_sq_bound
   MarkovUniqueness.gap_ge_two
   MarkovUniqueness.window_defect_bound
+  MarkovUniqueness.existsUnique_isCharRoot'
+  MarkovUniqueness.charRoot_left_child
+  MarkovUniqueness.charRoot_right_child
+  MarkovUniqueness.quadForm_child_reflected
+  MarkovUniqueness.isCharRoot'_lower_poly
+  MarkovUniqueness.isCharRoot'_lower_rational
   ClusterAlgebras.IsMarkovTriple.markovMove
   ClusterAlgebras.isMarkovTriple_markovMoveSeq_one
   ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt

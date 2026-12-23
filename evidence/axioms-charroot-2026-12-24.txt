@@ -1,0 +1,66 @@
+'MarkovUniqueness.exists_isCharRoot'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.isCharRoot'_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.existsUnique_isCharRoot'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.isCharRoot'_sq_int' depends on axioms: [propext]
+'MarkovUniqueness.isCharRoot'_iff_upstream' depends on axioms: [propext]
+'MarkovUniqueness.orientedRoot_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.orientedRoot_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.modEq_flip' depends on axioms: [propext, Quot.sound]
+'MarkovUniqueness.orientedRoot_of_charRoot' depends on axioms: [propext, Quot.sound]
+'MarkovUniqueness.markov_eq_left_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.child_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.isMarkovTriple_left_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.isMarkovTriple_right_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.orientedRoot_left_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.orientedRoot_right_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_left_child_of_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_right_child_of_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_left_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_left_child_of_yx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_right_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_right_child_of_yx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.poly_lower_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.poly_upper_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.poly_lower_iff_real_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.poly_upper_iff_real_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.intervalBound_int_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.quadForm_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.sq_three_sub_two_eq' depends on axioms: [propext, Quot.sound]
+'MarkovUniqueness.quadForm_child_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.orientedRoot_left_child_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.orientedRoot_right_child_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.isCharRoot_1_2_5' depends on axioms: [propext, Quot.sound]
+'MarkovUniqueness.interval_1_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MarkovUniqueness.IsCharRoot' : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun a b c u =>
+  0 < c ∧ c ≤ b ∧ b ≤ a ∧ 0 < 2 * u ∧ 2 * u < a ∧ u ^ 2 + 1 ≡ 0 [MOD a] ∧ (c ≡ u * b [MOD a] ∨ b ≡ u * c [MOD a])
+def MarkovUniqueness.IsOrientedRoot : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun x y z ρ => 0 < ρ ∧ ρ < z ∧ x ≡ ρ * y [MOD z]
+def MarkovUniqueness.CharRootIntervalBound : Prop :=
+∀ (a b c u : ℕ),
+  0 < c →
+    c ≤ b →
+      b ≤ a →
+        MarkovUniqueness.IsMarkovTriple a b c →
+          5 ≤ a → MarkovUniqueness.IsCharRoot' a b c u → (3 * a - 2 * u) ^ 2 < 5 * a ^ 2 ∧ (u + a) ^ 2 < 2 * a ^ 2
+def MarkovUniqueness.CharRootRationalBound : Prop :=
+∀ (a b c u : ℕ),
+  0 < c →
+    c ≤ b →
+      b ≤ a →
+        MarkovUniqueness.IsMarkovTriple a b c →
+          5 ≤ a → MarkovUniqueness.IsCharRoot' a b c u → 3819 * a < 10000 * u ∧ 10000 * u < 4143 * a
+'MarkovUniqueness.quadForm_child_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.refl_bound_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.refl_bound_quarter'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.refl_bound_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.step_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.step_reflected_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.step_reflected_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.gt_third_of_F_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.F_reflected_triv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.charRoot_lower_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.isCharRoot'_lower_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.isCharRoot'_lower_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean 退出码: 0

@@ -37,11 +37,14 @@ Lean 中的精确陈述见 `lean/MarkovUniqueness/Conjecture.lean`（以该文�
 | 碰撞交叉：$c'<c\Rightarrow b<b'$ 且 $-b<3(c'b'-cb)<b'$（本仓库新引理） | 同上 |
 | $a\mid(cb'-c'b)\Rightarrow$ 两三元组相等 | 同上 |
 | Pell–Markov 字典与有限判据：**猜想 $\iff$ 对每个 $R>0$，$K^2-(9R^2-4)J^2=-4R^2$ 在 $0<J$、$J^2(3R-2)\le R^2$ 内至多一解** | `lean/MarkovUniqueness/PellDictionary.lean` |
+| Frobenius 恒等式、无混合符号分支、间隙关系 $y'-y>x-x'$、窗口整数形式 | `lean/MarkovUniqueness/Identity.lean` |
+| 间隙核心恒等式 $\gamma(3ma+2b)=S_J(b^2-a^2)$、$4(b^2-a^2)^2\ge27a^2m$、$b\ge a+2$、G9′ | `lean/MarkovUniqueness/Gap.lean` |
+| 特征根区间界的**下界** $u/a>(3-\sqrt5)/2$（多项式形式 $(3a-2u)^2<5a^2$，全程整数运算） | `lean/MarkovUniqueness/CharRoot.lean` |
 
 尚未形式化、但有 agent 证明的结论（引用时须带此标签）：
 
 - 特征根区间界 $(3-\sqrt5)/2<u/z<\sqrt2-1$（最佳；Bombieri 2007，Expo. Math. 25(3)，App. B Lemma B.1；
-  独立证明，已逐行复核）；
+  独立证明，已逐行复核）。**下界已机检**（`isCharRoot'_lower_poly`），上界未形式化；
 - 无局部障碍（纯 p-adic 方法不可能证唯一性）；
 - 碰撞的理想论刻画与 NE-sign（奇 $z$）；
 - Frobenius 恒等式的无混合符号分支、平方整除条件。
