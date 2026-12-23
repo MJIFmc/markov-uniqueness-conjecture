@@ -50,6 +50,13 @@ ROOT_THEOREMS=(
   MarkovUniqueness.markov_uniqueness_of_conjecture
   MarkovUniqueness.markov_uniqueness_unordered_iff
   MarkovUniqueness.not_literal_ordered_statement
+  MarkovUniqueness.descent
+  MarkovUniqueness.descent_eq_iff
+  MarkovUniqueness.middle_le_half_max
+  MarkovUniqueness.collision_cross
+  MarkovUniqueness.eq_of_dvd_cross
+  MarkovUniqueness.pairwise_coprime
+  MarkovUniqueness.odd_prime_dvd_mod_four
   ClusterAlgebras.IsMarkovTriple.markovMove
   ClusterAlgebras.isMarkovTriple_markovMoveSeq_one
   ClusterAlgebras.IsMarkovTriple.markovMove_apply_self_lt

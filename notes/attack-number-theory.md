@@ -16,7 +16,7 @@
 | N4 | **无局部障碍**：对每个分支，方程在 `ℤ_p` 中都有解（Hensel 一步线性方程）。故纯 p-adic 方法不能证唯一性 | [定理]（本文证明） |
 | N5 | 区间界 + mod-48/96 界联合：`R ≤ |u₁−u₂| < 0.03225·z`，故 `S > 31`，`z > 577`；联合界排除绝大部分 `z` | [已验证]（`interval_mod48.py`） |
 | N6 | **Gore 2025 的"单一解轨道"断言与唯一性猜想等价**，故其证明是循环的 | [定理]（本文证明） |
-| N7 | Button 2001 框架可扩展：验证界 `Zmax` ⟹ 余因子界 `Cmax ≈ (27·Zmax)^{1/4}` | [定理]（仓库 `cofactor_unicity_of_bound_*` 的一般化） |
+| N7 | Button 2001 框架可扩展：验证界 `Zmax` ⟹ 余因子界 `Cmax ≈ (27·Zmax)^{1/4}`（奇 `c·p^k`；偶数用 `…_even`） | [定理]（仓库 `cofactor_unicity_of_bound_*` 的一般化） |
 
 ---
 
@@ -44,9 +44,12 @@
 gcd=1 矛盾），故 3 ∤ 任何元素。
 
 [N1'] [定理]（本文新证，仓库未列）**第二大元素 ≤ 最大元素的一半**：若 `0 < x ≤ y ≤ z`
-是三元组且 `z > 2`，则 `y ≤ z/2`。证明：Vieta 下降给 `0 < z' := 3xy − z ≤ x`
-（等号仅在 (1,1,2)，已按 compute 的更正采用 `≤`），而 `x²+y² = z·z'`，故
-`y² ≤ x(z−x) ≤ z²/4`。验证：`basics.py [5]` 违例 0。
+是三元组且 `z > 2`，则 `y ≤ z/2`。证明（已按形式化核验更正）：Vieta 下降给
+`0 < z' := 3xy − z ≤ y`（等号仅在 (1,1,2)），故 `z = 3xy − z' ≥ 3xy − y = y(3x−1) ≥ 2y`。
+> **更正（2026-12-24，lean-new 形式化时发现）**：本条初稿写的是 `z' ≤ x`，不成立
+> （反例 (1,5,13)：z' = 2 > x = 1）；正确界是 `z' ≤ y`（笔记 D2）。结论 `y ≤ z/2` 不变。
+> 已形式化为 `MarkovUniqueness.middle_le_half_max`（`lean/MarkovUniqueness/Collision.lean`）。
+验证：`basics.py [5]` 违例 0。
 
 [N1''] [已验证] **Fibonacci/Lucas 分支**：含 1 的三元组是 `(1, F_{2n+1}, F_{2n+3})`
 （`roots.py` 表中 `b=1` 行：`1,2,5,13,34,89,233,610,1597,…`，递推 `J_{n+1}=3J_n−J_{n-1}`）；
@@ -313,7 +316,8 @@ Fibonacci/Pell 型数，连分数 `[1,1,…,2]` 结构在此可见。
 
 **最接近闭合**：仓库的酉分解 + mod-48/96 界 + Button 余因子框架
 （`cofactor_unicity_of_bound_odd/even`）：
-`MarkovUniqueUpTo(Zmax)` + `Cmax⁴ < 27·Zmax + 82` ⟹ 所有 `c·p^k`（`c ≤ Cmax`）唯一。
+`MarkovUniqueUpTo(Zmax)` + `Cmax⁴ < 27·Zmax + 82` ⟹ 所有**奇** `c·p^k`（`c ≤ Cmax`）唯一；
+偶数情形用 `cofactor_unicity_of_bound_even`（`Cmax⁴ < 18·Zmax + 13` ⟹ `2·c·p^k` 唯一）。
 [N7] [定理] 这是**可扩展框架**：把验证界从 `10^300` 提高到 `Zmax`，余因子界自动升到
 `≈ (27·Zmax)^{1/4}`；把 mod-48 常数 27 改进（例如下面的区间界改进）也直接提高余因子界。
 仓库取 `Zmax = 10^300`、`Cmax = 2·10^75`（Button 2001 为 `10^35`）。
@@ -345,11 +349,11 @@ Fibonacci/Pell 型数，连分数 `[1,1,…,2]` 结构在此可见。
 ## 8. Lean 友好形式
 
 ```lean
--- N1' 第二大元素 ≤ 最大元素的一半
+-- N1' 第二大元素 ≤ 最大元素的一半（已形式化：MarkovUniqueness.middle_le_half_max）
 theorem markov_middle_le_half_max {x y z : ℕ} (h : IsMarkovTriple x y z)
     (hx : x ≤ y) (hy : y ≤ z) (hz : 2 < z) : 2 * y ≤ z
--- 需要的 Mathlib: markov_vieta_descent (0 < 3*x*y - z ∧ 3*x*y - z ≤ x),
--- nlinarith (y^2 ≤ x*(z-x) ≤ z^2/4), Nat.le_of_mul_le_mul_left
+-- 需要的 Mathlib: markov_vieta_descent (0 < 3*x*y - z ∧ 3*x*y - z ≤ y)  [初稿误写 ≤ x],
+-- nlinarith (z = 3*x*y - z' ≥ 3*x*y - y = y*(3*x-1) ≥ 2*y)
 
 -- N3(c) 符号向量 ⟺ 酉分解（仓库已有 markov_collision_unitary_split；这里只加显式刻画）
 theorem char_root_sign_split {z u₁ u₂ : ℕ} (h₁ : u₁ ^ 2 + 1 ≡ 0 [MOD z])
@@ -380,7 +384,8 @@ theorem orbits_eq_max_triples (R : ℕ) (hR : IsMarkovNumber R) :
 -- N7 余因子框架（仓库已有，抽象形式）
 theorem cofactor_unicity (Zmax Cmax : ℕ) (huniq : MarkovUniqueUpTo Zmax)
     (hcap : Cmax ^ 4 < 27 * Zmax + 82) {c p k : ℕ} (hp : Nat.Prime p)
-    (hc1 : 1 ≤ c) (hc : c ≤ Cmax) : IsUniqueMarkov (c * p ^ k)
+    (hc1 : 1 ≤ c) (hc : c ≤ Cmax) (hodd : (c * p ^ k) % 2 = 1) : IsUniqueMarkov (c * p ^ k)
+-- 对应移植件 MarkovUnicity.cofactor_unicity_of_bound_odd 的类型；偶数情形是 …_even
 ```
 
 形式化难度评估：N1'、N3(c)、N7 **易**（纯 `ℕ`/`ℤ` + `omega`/`nlinarith`）；

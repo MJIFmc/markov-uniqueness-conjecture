@@ -5,5 +5,6 @@
 `MarkovUniqueness.Smoke` 是环境冒烟模块,故意不在这里 import(见 scripts/build.sh smoke)。
 -/
 import MarkovUniqueness.Conjecture
+import MarkovUniqueness.Collision
 import MarkovUniqueness.RelatedStatements
 import MarkovUniqueness.StatementAlignment

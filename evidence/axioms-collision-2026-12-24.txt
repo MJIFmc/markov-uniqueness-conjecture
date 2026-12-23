@@ -1,0 +1,55 @@
+# MarkovUniqueness.Collision 公理检查(task-16)
+# 时间: 2026-12-24T00:50:31+08:00
+# 构建目录: /mnt/mldata/math/markov-lean
+# 工具链: leanprover/lean4:v4.36.0
+# lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# 命令: cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-lean-new/axioms.lean
+# 构建: bash scripts/build.sh module MarkovUniqueness  (Build completed successfully, 退出码 0)
+
+@MarkovUniqueness.isMarkovTriple_upstream : ∀ {a b c : ℕ},
+  0 < c → c ≤ b → b ≤ a → MarkovUniqueness.IsMarkovTriple a b c → MarkovUnicity.IsMarkovTriple c b a
+@MarkovUniqueness.le_three_mul : ∀ {a b c : ℕ}, 0 < a → MarkovUniqueness.IsMarkovTriple a b c → a ≤ 3 * b * c
+@MarkovUniqueness.descent : ∀ {a b c : ℕ},
+  0 < c →
+    c ≤ b →
+      b ≤ a → MarkovUniqueness.IsMarkovTriple a b c → (a, b, c) ≠ (1, 1, 1) → 0 < 3 * b * c - a ∧ 3 * b * c - a ≤ b
+@MarkovUniqueness.descent_eq_iff : ∀ {a b c : ℕ},
+  0 < c → c ≤ b → b ≤ a → MarkovUniqueness.IsMarkovTriple a b c → (3 * b * c - a = b ↔ a = 2 ∧ b = 1 ∧ c = 1)
+@MarkovUniqueness.middle_le_half_max : ∀ {a b c : ℕ},
+  0 < c → c ≤ b → b ≤ a → MarkovUniqueness.IsMarkovTriple a b c → 2 < a → 2 * b ≤ a
+@MarkovUniqueness.collision_cross : ∀ {a b c b' c' : ℕ},
+  0 < c →
+    c ≤ b →
+      b ≤ a →
+        0 < c' →
+          c' ≤ b' →
+            b' ≤ a →
+              MarkovUniqueness.IsMarkovTriple a b c →
+                MarkovUniqueness.IsMarkovTriple a b' c' →
+                  c' < c → b < b' ∧ -↑b < 3 * (↑c' * ↑b' - ↑c * ↑b) ∧ 3 * (↑c' * ↑b' - ↑c * ↑b) < ↑b'
+@MarkovUniqueness.eq_of_dvd_cross : ∀ {a b c b' c' : ℕ},
+  0 < c →
+    c ≤ b →
+      b ≤ a →
+        0 < c' →
+          c' ≤ b' →
+            b' ≤ a →
+              MarkovUniqueness.IsMarkovTriple a b c →
+                MarkovUniqueness.IsMarkovTriple a b' c' → ↑a ∣ ↑c * ↑b' - ↑c' * ↑b → b = b' ∧ c = c'
+@MarkovUniqueness.pairwise_coprime : ∀ {a b c : ℕ},
+  0 < c → c ≤ b → b ≤ a → MarkovUniqueness.IsMarkovTriple a b c → a.Coprime b ∧ a.Coprime c ∧ b.Coprime c
+@MarkovUniqueness.odd_prime_dvd_mod_four : ∀ {a b c p : ℕ},
+  0 < c →
+    c ≤ b → b ≤ a → MarkovUniqueness.IsMarkovTriple a b c → Nat.Prime p → p ≠ 2 → p ∣ a ∨ p ∣ b ∨ p ∣ c → p % 4 = 1
+'MarkovUniqueness.isMarkovTriple_upstream' depends on axioms: [propext]
+'MarkovUniqueness.le_three_mul' depends on axioms: [propext]
+'MarkovUniqueness.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.descent_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.middle_le_half_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.collision_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.eq_of_dvd_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.pairwise_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovUniqueness.odd_prime_dvd_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# lake env lean 结束: 2026-12-24T00:50:36+08:00,退出码: 0
