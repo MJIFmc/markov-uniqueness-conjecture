@@ -81,7 +81,8 @@ python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证�
 
 **形式 A（碰撞分裂）**：若最大数 $m$ 处有碰撞，则 $\tilde m=R\cdot S$、$\gcd(R,S)=1$、$R,S>1$，
 且 $\min(R,S)^4\ge27m+82$（奇；偶为 $18m+13$，已机检）。分解本身给出 $\min(R,S)\le\sqrt{\tilde m}$。
-所以猜想等价于证明"碰撞 $\Rightarrow\min(R,S)>\sqrt{\tilde m}$"（矛盾）。
+所以猜想等价于证明"碰撞 $\Rightarrow\min(R,S)>\sqrt{\tilde m}$"（矛盾）。注意 `R≠S`（由 gcd(R,S)=1、R,S>1）
+已给**严格**的 $\min(R,S)<\sqrt{\tilde m}$，所以这个界本身**等价于猜想**，不是更弱的中间步骤（attack-stack S0/S0′）。
 现有下界只有 $\sim m^{1/4}$，**缺口在指数 $1/4$ 与 $1/2$ 之间**；任何 $\min(R,S)\ge m^{1/2+\varepsilon}$ 的界都足够。
 
 **形式 B（有限判据，已机检）**：猜想 $\iff$ 对每个 $R>0$，方程
@@ -105,8 +106,10 @@ lead 早先的"近边界"启发式（$b=a+1$、$J_1\approx a^2$、$m\approx3a^2(
 1. **小窗口间隙分析**（task-22 已完成一轮）：核心恒等式、G3（$b^2-a^2\ge\frac{3\sqrt3}{2}a\sqrt m$）、
    $b\ge a+2$、G9′、$(a+b)\mid\gamma(3m-2)$ 已得；最小间隙枚举（$a\le3$、$b\le60$）0 配置。
    下一步：把这些界与 R2 平方整除、R4 范数方程、NE-sign、Pell 整性叠加，找无条件矛盾；已形式化 `Gap.lean`。
-2. **把必要条件叠加成排除定理**：理想论刻画 + NE-sign + R2 对 $\tilde m=pq$（两个不同奇素数）能否给出无条件矛盾？
-   这是"最小未覆盖情形"，比一般情形更可能先解决。
+2. **把必要条件叠加成排除定理**：`attack-stack` 的结论：最小情形 $\tilde m=pq$ **不是更小的子问题**
+   （排除 ω=2 碰撞 ⟺ 缺口在 ω=2 成立）；大小界（区间界 + mod-48/96）排除不了最小情形（2,353 个幸存），
+   NE-sign 灭掉 p≤200 的全部 198 个幸存者。缺口定位：需要 $\mathfrak p^4$ 约化生成元系数积
+   $X_1r_1\ge m/3$ 的下界（类群/约化理论，不是大小估计）。
 3. **改进指数**：任何 $\min(R,S)\ge m^{1/2+\varepsilon}$ 的界即证猜想。NC-B（Baragar 型）已证明太弱，不必重复。
 4. **形式化**：已完成 `Collision.lean`、`PellDictionary.lean`、`Identity.lean`、`Gap.lean`、`CharRoot.lean`、
    `CharRootUpper.lean`（区间界上下界均为强归纳 + 反射恒等式，全程整数运算）。形式化常能暴露笔记里的隐藏错误
