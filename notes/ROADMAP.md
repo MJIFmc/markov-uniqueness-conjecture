@@ -58,6 +58,7 @@ python3 scripts/certify/certify_collision.py --markov 1e12   # 碰撞排除证�
 | R2：平方整除 $R^2\mid xy'-x'y$、$S^2\mid yy'-xx'$ 等 | 同上；奇除数部分已形式化 `MarkovUniqueness.sq_dvd_cross` | 笔记未复核 |
 | R4：显式双轨道范数方程 | 同上 | 未复核 |
 | R5：$\beta_1/\beta_2$ 非整（"单位轨道"论证被否定） | 同上 | 未复核 |
+| 间隙核心恒等式与 G3：$\gamma(3ma+2b)=S_J(b^2-a^2)$，$b^2-a^2\ge\frac{3\sqrt3}{2}a\sqrt m$；$b\ge a+2$；G9′；$(a+b)\mid\gamma(3m-2)$ | `notes/attack-gap.md` | sympy Gröbner 机检 22/22；未复核、未形式化（task-24 进行中） |
 | N6/G-1：Gore 的"只有一条链"等价于猜想 | `notes/audit-gore.md` §5 | $N(R)=O(R)$ 独立枚举成立；步骤顺序可改写 |
 | $p^e$、$2p^e$ 唯一（笔记 D5e/D5f） | `notes/attack-descent.md` | **笔记里的证明无效**；陈述为真（移植件已机检），替代证明见 `notes/review-notes.md` §A |
 | 缺陷不等式 $0<f(a)+f(b)-f(c)<2/c^2$ | `notes/attack-descent.md` | 证明成立；与下降性质等价，**不能推出唯一性**；§9.2 应降为启发式 |
@@ -87,19 +88,26 @@ $3mJ_iy_i=m^2+J_i^2+y_i^2$。
 
 **间隙关系**（lead 推导，形式 B 的直接推论）：记 $a=J_2-J_1$、$b=y_1-y_2$、$S_J=J_1+J_2$、$S_y=y_1+y_2$，则
 $$S_J(3mb+2a)=S_y(3ma+2b),$$
-故 $b>a$（用到 $J_2\le y_2$）；窗口的整数形式为 $3J_2^2\le m+1$（需 $m\ge2$；实际 $m\ge5$）。量级估计（启发式）：$b\approx a\,m/(3J_1J_2)$，
-最小间隙 $b=a+1$ 时 $J_1\approx a^2$、$J_2\approx a(a+1)$、$m\approx3a^2(a+1)^2$——
-**假想碰撞被迫贴着窗口边界，间隙 $a\lesssim(m/3)^{1/4}$**。
+故 $b>a$（用到 $J_2\le y_2$；已形式化 `MarkovUniqueness.gap_relation` / `gap_gt`）；窗口的整数形式 $3J_2^2\le m$（$m\ge3$）。
+
+**核心间隙恒等式**（`notes/attack-gap.md`，agent 证明，sympy Gröbner 机检）：记 $\gamma:=J_1y_1-J_2y_2\ge1$，则
+$$\gamma(3ma+2b)=S_J(b^2-a^2),$$
+故 $(2J_2-1)(b^2-a^2)\ge3ma+2b$，即 $b^2-a^2\ge\frac{3\sqrt3}{2}a\sqrt m$、$b\gtrsim1.62\sqrt a\,m^{1/4}$。
+另有 $b=a+1$ 不可能（$b\ge a+2$）、$\delta:=m-3J_1J_2\ge3aJ_2+1$、G9′ 给 $\delta\gtrsim2\sqrt{3m}$、
+$(a+b)\mid\gamma(3m-2)$、$a+b\ge4$。
+lead 早先的"近边界"启发式（$b=a+1$、$J_1\approx a^2$、$m\approx3a^2(a+1)^2$）**已被推翻**，勿重走。
 
 ## 7. 方向排序（下一轮）
 
-1. **小窗口间隙分析**（task-22，进行中）：严格化间隙关系与 $a,b,\delta:=m-3J_1J_2$ 的界；
-   在近边界区结合 R2 平方整除、R4 范数方程、NE-sign 与 Pell 整性找矛盾。
+1. **小窗口间隙分析**（task-22 已完成一轮）：核心恒等式、G3（$b^2-a^2\ge\frac{3\sqrt3}{2}a\sqrt m$）、
+   $b\ge a+2$、G9′、$(a+b)\mid\gamma(3m-2)$ 已得；最小间隙枚举（$a\le3$、$b\le60$）0 配置。
+   下一步：把这些界与 R2 平方整除、R4 范数方程、NE-sign、Pell 整性叠加，找无条件矛盾；形式化见 `Gap.lean`（task-24，进行中）。
 2. **把必要条件叠加成排除定理**：理想论刻画 + NE-sign + R2 对 $\tilde m=pq$（两个不同奇素数）能否给出无条件矛盾？
    这是"最小未覆盖情形"，比一般情形更可能先解决。
 3. **改进指数**：任何 $\min(R,S)\ge m^{1/2+\varepsilon}$ 的界即证猜想。NC-B（Baragar 型）已证明太弱，不必重复。
-4. **形式化**（进行中）：区间界（`CharRoot.lean`）、R1 与间隙关系（`Identity.lean`）。
-   形式化常能暴露笔记里的隐藏错误（本轮已抓到两处）。
+4. **形式化**：已完成 `Collision.lean`、`PellDictionary.lean`、`Identity.lean`；进行中：区间界（`CharRoot.lean`，
+   已得定义、递推、半边传播恒等式，界本身未证）、间隙界（`Gap.lean`）。形式化常能暴露笔记里的隐藏错误
+   （本轮已抓到三处：N1' 的 $z'\le x$、N7 的奇性前提、弱界 $382/1000$）。
 5. **计算**：检验器已排除 $m\le10^{12}$ 的全部 Markov 数（前提是区间界、NE-sign、C4 三条未形式化引理）；
    继续扩大范围只是证据，不是证明。
 6. **文献**：Button 1998/2001、Schmutz 1996、Aigner 2013、Baragar 1996、Zhang 2007 的原文仍待核
