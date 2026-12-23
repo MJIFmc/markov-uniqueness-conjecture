@@ -1,0 +1,15 @@
+# MarkovUniqueness 公理检查
+# 时间: 2026-12-24T00:22:07+08:00
+# 构建目录: /mnt/mldata/math/markov-lean
+# 工具链: leanprover/lean4:v4.36.0
+# lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# 命令: (cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-lean-env/axioms-check-4035432.lean)
+# 根定理: MarkovUniqueness.markov_uniqueness_iff MarkovUniqueness.markov_uniqueness_of_conjecture MarkovUniqueness.markov_uniqueness_unordered_iff MarkovUniqueness.not_literal_ordered_statement
+
+'MarkovUniqueness.markov_uniqueness_iff' depends on axioms: [propext]
+'MarkovUniqueness.markov_uniqueness_of_conjecture' depends on axioms: [propext]
+'MarkovUniqueness.markov_uniqueness_unordered_iff' depends on axioms: [propext]
+'MarkovUniqueness.not_literal_ordered_statement' depends on axioms: [propext]
+
+# lake env lean 结束: 2026-12-24T00:22:11+08:00,退出码: 0

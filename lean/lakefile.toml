@@ -1,0 +1,27 @@
+name = "MarkovUniqueness"
+defaultTargets = ["MarkovUniqueness"]
+
+# Mathlib is pinned to the commit the prebuilt copy in the build directory was
+# compiled from (the v4.36.0 release). The Lean version in lean-toolchain is the
+# one that commit names. Change both together or neither.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "MarkovUniqueness"
+
+# 移植自上游仓库的库。各自保留上游模块路径与命名空间,便于分别构建、分别核验;
+# 移植完成并核验后再加入 defaultTargets。
+[[lean_lib]]
+name = "ClusterAlgebras"
+
+[[lean_lib]]
+name = "MarkovUnicity"
+
+[[lean_lib]]
+name = "TauCeti"
+
+[[lean_lib]]
+name = "PaperLib"

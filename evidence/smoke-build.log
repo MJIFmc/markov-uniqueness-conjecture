@@ -1,0 +1,57 @@
+# 冒烟测试日志  2026-12-24T00:18:57+08:00
+# 机器: Linux 7.0.0-44-generic x86_64
+# 说明:先删掉构建目录里本项目自己的 .lake/build(不动 .lake/packages 里的 mathlib 预编译产物),让本项目模块真正重新编译。
+
+## 1) scripts/build.sh(默认目标)
+00:18:57
+== 2026-12-24T00:18:57+08:00 rsync /mnt/f/AI-math/markov-uniqueness/lean/ → /mnt/mldata/math/markov-lean/
+.d..t...... MarkovUniqueness/
+>fcst...... MarkovUniqueness/Smoke.lean
+== rsync 退出码 0
+== 工具链 leanprover/lean4:v4.36.0,mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842,与预编译缓存一致
+== 2026-12-24T00:18:57+08:00 预检:lake build --no-build Mathlib(只查 trace,不编译)
+All targets up-to-date (18249 jobs).
+== 预检退出码 0
+== 2026-12-24T00:19:00+08:00 cd /mnt/mldata/math/markov-lean && lake build 
+⚠ [18250/18258] Built MarkovUniqueness.Conjecture (3.2s)
+warning: MarkovUniqueness/Conjecture.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18258] Ran MarkovUniqueness.Conjecture:irArts
+warning: MarkovUniqueness/Conjecture.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18258] Built MarkovUniqueness.RelatedStatements (3.5s)
+warning: MarkovUniqueness/RelatedStatements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18258] Ran MarkovUniqueness.RelatedStatements:irArts
+warning: MarkovUniqueness/RelatedStatements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18254/18258] Built MarkovUniqueness.StatementAlignment (2.8s)
+✔ [18256/18258] Built MarkovUniqueness (2.4s)
+Build completed successfully (18258 jobs).
+== lake build 退出码 0
+EXIT=0
+exit=0
+00:19:15
+
+## 2) scripts/build.sh smoke(单独编译冒烟模块)
+00:19:15
+== 2026-12-24T00:19:15+08:00 rsync /mnt/f/AI-math/markov-uniqueness/lean/ → /mnt/mldata/math/markov-lean/
+== rsync 退出码 0
+== 工具链 leanprover/lean4:v4.36.0,mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842,与预编译缓存一致
+== 2026-12-24T00:19:15+08:00 预检:lake build --no-build Mathlib(只查 trace,不编译)
+All targets up-to-date (18249 jobs).
+== 预检退出码 0
+== 2026-12-24T00:19:19+08:00 cd /mnt/mldata/math/markov-lean && lake build MarkovUniqueness.Smoke
+⚠ [18250/18251] Built MarkovUniqueness.Smoke (2.6s)
+warning: MarkovUniqueness/Smoke.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18251] Ran MarkovUniqueness.Smoke:irArts
+warning: MarkovUniqueness/Smoke.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18251 jobs).
+== lake build 退出码 0
+EXIT=0
+exit=0
+00:19:27
+
+## 3) (cd /mnt/mldata/math/markov-lean && lake env lean /tmp/markov-lean-env/smoke-axioms.lean)
+import MarkovUniqueness.Smoke
+#print axioms MarkovUniqueness.smoke
+#print axioms MarkovUniqueness.smoke_real
+'MarkovUniqueness.smoke' depends on axioms: [propext]
+'MarkovUniqueness.smoke_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

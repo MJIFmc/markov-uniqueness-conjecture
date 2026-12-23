@@ -1,0 +1,24 @@
+# du -sh 记录  2026-12-24T00:21:21+08:00
+# 拷贝来源(只读,未改动):
+7.3G	/home/mjif/goldbach-work/lean/.lake/packages   # 拷贝前 du -sh(2026-12-24 00:04)
+# 拷贝命令: rsync -a /home/mjif/goldbach-work/lean/.lake/packages/ /mnt/mldata/math/markov-lean/.lake/packages/  (RSYNC_EXIT=0,153,970 个文件,7,341,496,653 字节,53 s)
+# 拷贝后:
+7.3G	/mnt/mldata/math/markov-lean/.lake/packages
+134M	/mnt/mldata/math/markov-lean/.lake/packages/aesop
+138M	/mnt/mldata/math/markov-lean/.lake/packages/batteries
+916K	/mnt/mldata/math/markov-lean/.lake/packages/Cli
+40M	/mnt/mldata/math/markov-lean/.lake/packages/importGraph
+5.3M	/mnt/mldata/math/markov-lean/.lake/packages/LeanSearchClient
+7.0G	/mnt/mldata/math/markov-lean/.lake/packages/mathlib
+14M	/mnt/mldata/math/markov-lean/.lake/packages/plausible
+35M	/mnt/mldata/math/markov-lean/.lake/packages/proofwidgets
+22M	/mnt/mldata/math/markov-lean/.lake/packages/Qq
+7.4G	/mnt/mldata/math/markov-lean/.lake
+31M	/mnt/mldata/math/markov-lean/.lake/build
+# inode(两者不同 = 真拷贝,非硬链接):
+9869499 18 /home/mjif/goldbach-work/lean/.lake/packages/mathlib
+8791724 18 /mnt/mldata/math/markov-lean/.lake/packages/mathlib
+# 复查: rsync -a --dry-run --itemize-changes 源 → 副本 无输出 = 内容一致
+# mathlib HEAD(副本): fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# 根分区:
+/dev/nvme0n1p5  573G  446G  115G   80% /

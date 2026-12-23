@@ -14,6 +14,6 @@
 
 | 文件 | 范围 | 负责人 |
 | --- | --- | --- |
-| `classical.md` | 经典结果（Markov、Frobenius、Baragar、Aigner、Reichert 等） | lit-classical |
+| `classical.md` | 经典结果（Markov、Frobenius、Baragar、Aigner 等） | lit-classical |
 | `recent.md` | 2018–2026 的 arXiv / 期刊论文 | lit-recent |
 | `code-and-forums.md` | GitHub 形式化与代码、MathOverflow / MSE / 博客讨论 | lit-code |
